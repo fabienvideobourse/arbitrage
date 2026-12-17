@@ -1,14 +1,25 @@
 import { Suspense } from 'react';
 import PageContainer from '@/components/layout/page-container';
 import brokersData from '@/data/brokers.json';
+import { supabaseAdmin as supabase } from '@/lib/supabase';
 import { Broker, rankBrokers, estimateAnnualFees } from '@/lib/brokers';
 import { BrokerCard } from '@/features/courtiers/components/BrokerCard';
 import Link from 'next/link';
 import { IconChevronLeft } from '@tabler/icons-react';
 
-const brokers = brokersData as unknown as Broker[];
+const fallbackBrokers = brokersData as unknown as Broker[];
 
-function ResultsContent({ searchParams }: { searchParams: Record<string, string | undefined> }) {
+// Données à jour depuis Supabase (courtiers visibles), JSON statique en secours
+async function loadBrokers(): Promise<Broker[]> {
+  try {
+    const { data } = await supabase.from('brokers').select('*').eq('is_visible', true);
+    if (Array.isArray(data) && data.length > 0) return data as unknown as Broker[];
+  } catch {}
+  return fallbackBrokers;
+}
+
+async function ResultsContent({ searchParams }: { searchParams: Record<string, string | undefined> }) {
+  const brokers = await loadBrokers();
   const accountType = searchParams.accountType || 'PEA';
   const market = searchParams.market || 'FR';
   const orderAmount = Number(searchParams.orderAmount) || 300;

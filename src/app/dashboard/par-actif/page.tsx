@@ -3,32 +3,52 @@
 import PageContainer from '@/components/layout/page-container';
 import brokersData from '@/data/brokers.json';
 import { Broker, computeOverallScore, scoreTailwind } from '@/lib/brokers';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { IconTrendingUp, IconShield, IconCurrencyBitcoin, IconHome, IconBolt, IconBuildingBank, IconChartBar, IconDiamond } from '@tabler/icons-react';
+import { IconTrendingUp, IconShield, IconCurrencyBitcoin, IconHome, IconBolt, IconBuildingBank, IconChartBar } from '@tabler/icons-react';
 
-const ALL_BROKERS = brokersData as unknown as Broker[];
+// Champs Supabase non typés dans Broker
+type BrokerRow = Broker & {
+  categories?: string[];
+  asset_classes?: string[];
+  is_visible?: boolean;
+};
 
-const ASSET_TYPES = [
-  { slug: "etf",        label: "ETF / Trackers",      icon: IconChartBar,        category: "broker",    accounts: ["PEA", "CTO"] },
-  { slug: "actions-fr", label: "Actions françaises",   icon: IconTrendingUp,      category: "broker",    accounts: ["PEA", "CTO"] },
-  { slug: "actions-us", label: "Actions US",           icon: IconTrendingUp,      category: "broker",    accounts: ["CTO"] },
-  { slug: "obligations",label: "Obligations",          icon: IconShield,          category: "broker",    accounts: ["CTO", "AV"] },
-  { slug: "av",         label: "Assurance-vie",        icon: IconBuildingBank,    category: "insurance", accounts: ["AV"] },
-  { slug: "crypto",     label: "Crypto-actifs",        icon: IconCurrencyBitcoin, category: "crypto",    accounts: [] },
-  { slug: "scpi",       label: "SCPI / Immobilier",    icon: IconHome,            category: "scpi",      accounts: [] },
-  { slug: "cfd",        label: "CFD / Produits dérivés", icon: IconBolt,          category: "cfd",       accounts: [] },
+const has = (arr: string[] | undefined, ...values: string[]) =>
+  (arr ?? []).some((v) => values.includes(v.toLowerCase()));
+const hasMarket = (b: BrokerRow, re: RegExp) => (b.markets_available ?? []).some((m) => re.test(m));
+const inCategory = (b: BrokerRow, ...cats: string[]) => cats.includes(b.category) || has(b.categories, ...cats);
+
+// Chaque type d'actif lit les données réelles de la base (asset_classes, categories, comptes, marchés)
+const ASSET_TYPES: { slug: string; label: string; icon: typeof IconChartBar; match: (b: BrokerRow) => boolean }[] = [
+  { slug: "etf",         label: "ETF / Trackers",         icon: IconChartBar,        match: (b) => has(b.asset_classes, 'etf') || hasMarket(b, /\bETF\b/i) },
+  { slug: "actions-fr",  label: "Actions françaises",     icon: IconTrendingUp,      match: (b) => has(b.asset_classes, 'actions') && (has(b.accounts, 'pea') || hasMarket(b, /euronext/i)) },
+  { slug: "actions-us",  label: "Actions US",             icon: IconTrendingUp,      match: (b) => has(b.asset_classes, 'actions') && hasMarket(b, /nasdaq|nyse|us\b|actions us|marches us/i) },
+  { slug: "obligations", label: "Obligations",            icon: IconShield,          match: (b) => has(b.asset_classes, 'obligations') },
+  { slug: "av",          label: "Assurance-vie",          icon: IconBuildingBank,    match: (b) => has(b.accounts, 'av') || has(b.asset_classes, 'assurance-vie') || inCategory(b, 'insurance') },
+  { slug: "crypto",      label: "Crypto-actifs",          icon: IconCurrencyBitcoin, match: (b) => inCategory(b, 'crypto') || has(b.asset_classes, 'crypto') },
+  { slug: "scpi",        label: "SCPI / Immobilier",      icon: IconHome,            match: (b) => inCategory(b, 'scpi') || hasMarket(b, /scpi/i) },
+  { slug: "cfd",         label: "CFD / Produits dérivés", icon: IconBolt,            match: (b) => inCategory(b, 'cfd') || has(b.asset_classes, 'cfd', 'futures', 'options') },
 ];
 
 export default function ParActifPage() {
   const [selected, setSelected] = useState<string | null>(null);
-  const asset = ASSET_TYPES.find(a => a.slug === selected);
+  const [allBrokers, setAllBrokers] = useState<BrokerRow[]>(brokersData as unknown as BrokerRow[]);
 
-  const filtered = asset ? ALL_BROKERS.filter(b => {
-    if (asset.category && b.category !== asset.category && asset.category !== "broker") return false;
-    if (asset.accounts.length > 0) return asset.accounts.some(acc => b.accounts.includes(acc));
-    return b.category === asset.category;
-  }).sort((a, z) => z.score_overall - a.score_overall) : [];
+  // Données à jour depuis Supabase (le JSON statique ne sert que de secours)
+  useEffect(() => {
+    fetch('/api/brokers')
+      .then((r) => r.json())
+      .then((data) => { if (Array.isArray(data) && data.length > 0) setAllBrokers(data as BrokerRow[]); })
+      .catch(() => {});
+  }, []);
+
+  const asset = ASSET_TYPES.find(a => a.slug === selected);
+  const filtered = asset
+    ? allBrokers
+        .filter((b) => b.is_visible !== false && asset.match(b))
+        .sort((a, z) => computeOverallScore(z) - computeOverallScore(a))
+    : [];
 
   return (
     <PageContainer scrollable>
@@ -49,7 +69,7 @@ export default function ParActifPage() {
 
         {asset && (
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold">{filtered.length} courtier{filtered.length > 1 ? 's' : ''} pour {asset.label}</h3>
+            <h3 className="text-lg font-semibold">{filtered.length} intermédiaire{filtered.length > 1 ? 's' : ''} pour {asset.label}</h3>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
               {filtered.map((b, i) => (
                   <Link key={b.id} href={`/dashboard/courtiers/${b.slug}`}

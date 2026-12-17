@@ -826,7 +826,10 @@ export function BrokerDetailClient({ broker: rawBroker, allBrokers }: { broker: 
           Données collectées depuis les pages tarifaires officielles de {rawBroker.name}.
           Certains frais peuvent varier selon les conditions de marché ou les offres commerciales en cours.
           Lien affilié — notre classement reste 100% indépendant.
-          Dernière vérification : mars 2025.
+          {(() => {
+            const d = (rawBroker as Broker & { updated_at?: string }).updated_at;
+            return d ? <> Dernière mise à jour : {new Date(d).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}.</> : null;
+          })()}
         </p>
       </div>
     </div>

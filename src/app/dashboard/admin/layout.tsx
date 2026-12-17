@@ -9,8 +9,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    const stored = sessionStorage.getItem("admin_auth");
-    if (stored === "true") setAuthenticated(true);
+    // La session est un cookie httpOnly signé : on demande au serveur si elle est valide
+    fetch("/api/admin/auth")
+      .then((r) => setAuthenticated(r.ok))
+      .catch(() => setAuthenticated(false));
   }, []);
 
   const handleLogin = async () => {
@@ -22,7 +24,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       });
       if (res.ok) {
         setAuthenticated(true);
-        sessionStorage.setItem("admin_auth", "true");
         setError(false);
       } else {
         setError(true);
