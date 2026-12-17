@@ -237,12 +237,13 @@ export async function POST(req: NextRequest) {
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: "openai/gpt-oss-120b",
+        reasoning_effort: "low",
         messages: [
           { role: "system", content: systemPrompt },
           ...messages.slice(-6),
         ],
-        max_tokens: 600,
+        max_tokens: 1500,
         temperature: 0.3,
         stream: false,
       }),

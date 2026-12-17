@@ -167,9 +167,10 @@ export async function POST(req: NextRequest) {
         method: "POST",
         headers: { "Authorization": `Bearer ${GROQ_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: "openai/gpt-oss-120b",
+          reasoning_effort: "low",
           messages: [{ role: "user", content: AUTO_DETECT_PROMPT + text.slice(0, 2000) }],
-          max_tokens: 10, temperature: 0.1,
+          max_tokens: 400, temperature: 0.1,
         }),
       });
       if (detectResp.ok) {
@@ -190,9 +191,10 @@ export async function POST(req: NextRequest) {
       method: "POST",
       headers: { "Authorization": `Bearer ${GROQ_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: "openai/gpt-oss-120b",
+        reasoning_effort: "low",
         messages: [{ role: "user", content: `${prompt}\n\nCourtier: ${broker_slug}\n\n---\n${truncated}\n---\n\nJSON uniquement, sans markdown, sans backticks:` }],
-        max_tokens: 2500, temperature: 0.1,
+        max_tokens: 5000, temperature: 0.1,
       }),
     });
 
