@@ -1,5 +1,6 @@
 "use client";
 
+import { brokerPageUrl } from '@/lib/broker-page';
 import React, { useState, useRef, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { Send, RefreshCw, TrendingUp, BarChart2, ShieldCheck, Zap, ArrowDown } from "lucide-react";
@@ -195,7 +196,7 @@ export function ConseillerIAClient() {
           if (!b.name) continue;
           const url = b.affiliate_url?.trim()
             ? b.affiliate_url
-            : `/comparatif/dashboard/courtiers/${b.slug}`;
+            : brokerPageUrl(b.slug);
           map[b.name] = url;
           // Common alternate spellings / abbreviations
           if (b.name === "Interactive Brokers") map["IBKR"] = url;

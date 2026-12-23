@@ -1,5 +1,6 @@
 "use client";
 
+import { brokerPageUrl } from '@/lib/broker-page';
 import React, { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, RefreshCw, Minimize2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -105,7 +106,7 @@ export function ChatbotWidget() {
           if (!b.name) continue;
           const url = b.affiliate_url?.trim()
             ? b.affiliate_url
-            : `/dashboard/courtiers/${b.slug}`;
+            : brokerPageUrl(b.slug);
           map[b.name] = url;
           if (b.name === "Interactive Brokers") map["IBKR"] = url;
           if (b.name === "Degiro") map["DEGIRO"] = url;

@@ -1,5 +1,6 @@
 "use client";
 
+import { brokerPageUrl } from '@/lib/broker-page';
 import Link from "next/link";
 import { Broker, estimateAnnualFees, computeOverallScore, scoreColor } from "@/lib/brokers";
 import { Star, ArrowUpRight, Check, Minus, TrendingUp } from "lucide-react";
@@ -348,9 +349,9 @@ export function BrokerCard({
           )}
         </div>
         <div style={{ display: "flex", gap: 6 }}>
-          <Link href={`/dashboard/courtiers/${broker.slug}`} className="btn-secondary" style={{ padding: "5px 12px", fontSize: 12 }}>
+          <a href={brokerPageUrl(broker.slug)} className="btn-secondary" style={{ padding: "5px 12px", fontSize: 12 }}>
             Détails
-          </Link>
+          </a>
           {(broker as any).demo_url && (
             <a href={`/comparatif/go/${broker.slug}/demo?src=demo-card`} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ padding: "5px 12px", fontSize: 12 }}>
               Démo

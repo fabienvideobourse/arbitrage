@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { AVIS_PAGES } from './src/lib/broker-page';
 
 const nextConfig: NextConfig = {
   // ── BasePath : l'app est servie sous videobourse.fr/comparatif via Cloudflare Worker
@@ -49,6 +50,12 @@ const nextConfig: NextConfig = {
         destination: '/dashboard/courtiers?accountType=FUTURES+OPTIONS',
         permanent: true,
       },
+      // Fiches remplacées par la page « Avis » du site : une seule page par courtier
+      ...Object.entries(AVIS_PAGES).map(([slug, destination]) => ({
+        source: `/dashboard/courtiers/${slug}`,
+        destination,
+        statusCode: 301 as const,
+      })),
     ];
   },
 };

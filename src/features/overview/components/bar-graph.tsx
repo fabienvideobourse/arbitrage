@@ -1,4 +1,5 @@
 'use client';
+import { brokerPageUrl } from '@/lib/broker-page';
 import * as React from 'react';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,7 +13,7 @@ export function BarGraph({ data }: { data: BrokerBar[] }) {
   const handleClick = (entry: unknown) => {
     const d = entry as { activePayload?: { payload?: BrokerBar }[] };
     const slug = d?.activePayload?.[0]?.payload?.slug;
-    if (slug) router.push(`/dashboard/courtiers/${slug}`);
+    if (slug) window.location.assign(brokerPageUrl(slug));
   };
 
   return (

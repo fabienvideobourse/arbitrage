@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { supabaseAdmin as supabase } from '@/lib/supabase';
+import { AVIS_PAGES } from '@/lib/broker-page';
 
 const BASE = 'https://videobourse.fr/comparatif';
 
@@ -50,7 +51,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .order('score_overall', { ascending: false });
 
     if (data && data.length > 0) {
-      brokerPages = data.map((b) => ({
+      // Les courtiers qui ont une page « Avis » sont dans le sitemap du site
+      brokerPages = data.filter((b) => !AVIS_PAGES[b.slug]).map((b) => ({
         url: `${BASE}/dashboard/courtiers/${b.slug}`,
         lastModified: b.updated_at ? new Date(b.updated_at) : now,
         changeFrequency: 'weekly' as const,

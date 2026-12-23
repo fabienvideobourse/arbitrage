@@ -1,5 +1,6 @@
 "use client";
 
+import { brokerPageUrl } from '@/lib/broker-page';
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { computeOverallScore } from "@/lib/brokers";
@@ -96,7 +97,7 @@ export function RecentSales() {
             filtered.map((broker) => (
               <a
                 key={broker.slug}
-                href={`/comparatif/dashboard/courtiers/${broker.slug}`}
+                href={brokerPageUrl(broker.slug)}
 
                 className="flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-muted/60 group"
               >

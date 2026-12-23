@@ -1,4 +1,5 @@
 'use client';
+import { brokerPageUrl } from '@/lib/broker-page';
 import { navItems } from '@/config/nav-config';
 import {
   KBarAnimator,
@@ -96,7 +97,7 @@ function DynamicBrokerActions({ router }: { router: ReturnType<typeof useRouter>
           keywords: `${broker.name} ${broker.slug} ${broker.tagline || ''} ${broker.category || ''} courtier broker intermediaire`.toLowerCase(),
           section: 'Courtiers & Intermédiaires',
           subtitle: broker.tagline || `Voir la fiche ${broker.name}`,
-          perform: () => router.push(`/dashboard/courtiers/${broker.slug}`),
+          perform: () => window.location.assign(brokerPageUrl(broker.slug)),
         }));
         setBrokerActions(actions);
       })

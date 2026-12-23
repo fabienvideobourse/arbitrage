@@ -1,5 +1,6 @@
 "use client";
 
+import { brokerPageUrl } from '@/lib/broker-page';
 import { useMemo, useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { useFilterStore } from "@/lib/store";
@@ -335,10 +336,10 @@ function BrokerTableView({ brokers, category }: { brokers: Broker[]; category: s
   const sorted = [...brokers].sort((a, z) => {
     let av: number, zv: number;
     if (sortCol === "score") {
-      av = a.score_overall ?? 0; zv = z.score_overall ?? 0;
+      av = computeOverallScore(a); zv = computeOverallScore(z);
     } else {
       const col = cols.find(c => c.key === sortCol);
-      if (!col) { av = a.score_overall ?? 0; zv = z.score_overall ?? 0; }
+      if (!col) { av = computeOverallScore(a); zv = computeOverallScore(z); }
       else {
         const parseVal = (s: string) => {
           if (s === "Gratuit" || s === "Aucun") return 0;
@@ -396,10 +397,10 @@ function BrokerTableView({ brokers, category }: { brokers: Broker[]; category: s
               </td>
               {/* Score en 1ère position */}
               <td style={{ padding:"10px 10px", textAlign:"right", whiteSpace:"nowrap" }}>
-                <span style={{ fontSize:12, fontWeight:700, color:"var(--accent)" }}>{broker.score_overall?.toFixed(1)}</span>
+                <span style={{ fontSize:12, fontWeight:700, color:"var(--accent)" }}>{computeOverallScore(broker).toFixed(1)}</span>
               </td>
               <td style={{ padding:"10px 14px", whiteSpace:"nowrap" }}>
-                <a href={`/comparatif/dashboard/courtiers/${broker.slug}`} style={{ display:"flex", alignItems:"center", gap:9, textDecoration:"none", color:"var(--text)" }}>
+                <a href={brokerPageUrl(broker.slug)} style={{ display:"flex", alignItems:"center", gap:9, textDecoration:"none", color:"var(--text)" }}>
                   {(broker as any).logo_url
                     ? <img src={(broker as any).logo_url} alt={broker.name} style={{ width:22, height:22, borderRadius:5, objectFit:"contain", border:"1px solid var(--border)", flexShrink:0 }} />
                     : <div style={{ width:22, height:22, borderRadius:5, backgroundColor:"var(--accent)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}><span style={{ fontSize:9, fontWeight:700, color:"#fff" }}>{broker.name[0]}</span></div>
