@@ -114,7 +114,7 @@ function OfferCard({ offer }: { offer: Offer }) {
           href={offer.cta_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-primary w-full justify-center"
+          className="btn-primary btn-cta w-full justify-center"
           style={{ padding: "11px 16px", fontSize: 13, gap: 6 }}
         >
           {offer.cta_label}

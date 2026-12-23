@@ -13,7 +13,7 @@ export default function ComparerPage() {
   return (
     <PageContainer scrollable>
       <div className="flex flex-1 flex-col space-y-4">
-        <h2 className="text-2xl font-bold tracking-tight">Simulation personnalisée</h2>
+        <h1 className="text-2xl font-bold tracking-tight">Simulateur de frais : trouvez votre courtier</h1>
         <CompareWizard />
       </div>
     </PageContainer>

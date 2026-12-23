@@ -1,5 +1,4 @@
 import React from 'react';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Heading } from '../ui/heading';
 import type { InfobarContent } from '@/components/ui/infobar';
 
@@ -20,7 +19,6 @@ function PageSkeleton() {
 
 export default function PageContainer({
   children,
-  scrollable = false,
   isLoading = false,
   access = true,
   accessFallback,
@@ -30,6 +28,7 @@ export default function PageContainer({
   pageHeaderAction
 }: {
   children: React.ReactNode;
+  /** Conservé pour compatibilité : la page défile désormais normalement, comme le reste du site. */
   scrollable?: boolean;
   isLoading?: boolean;
   access?: boolean;
@@ -58,7 +57,7 @@ export default function PageContainer({
   const inner = (
     <div className='flex flex-1 flex-col p-4 md:px-6 overflow-x-clip'>
       {hasHeader && (
-        <div className='bg-background sticky top-0 z-10 mb-4 flex items-start justify-between pb-4'>
+        <div className='bg-background mb-4 flex items-start justify-between pb-4'>
           <Heading
             title={pageTitle ?? ''}
             description={pageDescription ?? ''}
@@ -70,10 +69,6 @@ export default function PageContainer({
       {content}
     </div>
   );
-
-  if (scrollable) {
-    return <ScrollArea className='h-[calc(100dvh-52px)]'>{inner}</ScrollArea>;
-  }
 
   return inner;
 }

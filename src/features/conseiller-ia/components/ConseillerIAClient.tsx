@@ -210,7 +210,7 @@ export function ConseillerIAClient() {
 
   useEffect(() => {
     if (hasMessages) {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }, [messages, hasMessages]);
 
@@ -269,7 +269,7 @@ export function ConseillerIAClient() {
   return (
     <div style={{
       backgroundColor: "var(--bg)",
-      height: "calc(100dvh - 62px)",
+      height: "max(560px, calc(100dvh - 130px))",
       display: "flex",
       flexDirection: "column",
       overflow: "hidden",

@@ -357,7 +357,7 @@ export function BrokerCard({
               Démo
             </a>
           )}
-          <a href={`/comparatif/go/${broker.slug}`} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "5px 12px", fontSize: 12 }}>
+          <a href={`/comparatif/go/${broker.slug}`} target="_blank" rel="noopener noreferrer" className="btn-primary btn-cta" style={{ padding: "5px 12px", fontSize: 12 }}>
             Ouvrir
             <ArrowUpRight size={10} />
           </a>

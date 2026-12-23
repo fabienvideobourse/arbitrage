@@ -120,7 +120,7 @@ function MobileFilterDrawer() {
   const hasActiveAdvanced = assetClass !== "all" || level !== "all" || fiscality !== "all" || platform !== "all" || hasDCA || hasFractions;
 
   return (
-    <div className="lg:hidden sticky top-0 z-20 bg-background/95 pt-1 pb-2 -mx-1 px-1">
+    <div className="lg:hidden sticky top-[50px] z-20 bg-background/95 pt-1 pb-2 -mx-1 px-1">
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
         <button
           onClick={() => setOpen(true)}
@@ -152,7 +152,7 @@ function MobileFilterDrawer() {
       )}
 
       <div style={{
-        position: "fixed", left: 0, top: 0, bottom: 0, width: "min(320px, 90vw)",
+        position: "fixed", left: 0, top: 50, bottom: 0, width: "min(320px, 90vw)",
         backgroundColor: "var(--bg)", borderRight: "1px solid var(--border)",
         zIndex: 9991, transform: open ? "translateX(0)" : "translateX(-100%)",
         transition: "transform 280ms cubic-bezier(0.34,1.1,0.64,1)",
@@ -248,7 +248,7 @@ export function BrokerFilters() {
   return (
     <>
     <MobileFilterDrawer />
-    <aside className="hidden lg:flex w-60 shrink-0 flex-col gap-5 sticky top-4 self-start max-h-[calc(100dvh-80px)] overflow-y-auto pr-1">
+    <aside className="hidden lg:flex w-60 shrink-0 flex-col gap-5 sticky top-[66px] self-start max-h-[calc(100dvh-82px)] overflow-y-auto pr-1">
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <SlidersHorizontal size={13} color="var(--accent)" />

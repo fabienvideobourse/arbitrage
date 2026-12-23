@@ -3,7 +3,7 @@ import { supabase } from "./supabase";
 const DEFAULTS: Record<string, string> = {
   hero_title: "Le vrai coût de vos investissements. En clair.",
   hero_subtitle: "Le comparatif VideoBourse calcule le coût total réel de chaque courtier, chaque ETF, chaque enveloppe. Pas de marketing, pas de classements sponsorisés : les données brutes, pour vous.",
-  hero_badge: "Comparateur 100% indépendant",
+  hero_badge: "Comparatif VideoBourse",
   cta_title: "Trouvez le courtier qui vous coûte le moins.",
   cta_subtitle: "C'est gratuit, indépendant, et ça prend 2 minutes.",
   footer_text: "Outil indépendant édité par VideoBourse. Lien d'affiliation.",

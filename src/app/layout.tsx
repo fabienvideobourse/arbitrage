@@ -1,9 +1,7 @@
 import Providers from '@/components/layout/providers';
 import { Toaster } from '@/components/ui/sonner';
-import { fontVariables } from '@/components/themes/font.config';
 import { DEFAULT_THEME, THEMES } from '@/components/themes/theme.config';
 import ThemeProvider from '@/components/themes/theme-provider';
-import { cn } from '@/lib/utils';
 import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
 import NextTopLoader from 'nextjs-toploader';
@@ -11,18 +9,17 @@ import Script from 'next/script';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import '../styles/globals.css';
 
-const META_THEME_COLORS = {
-  light: '#ffffff',
-  dark: '#09090b'
-};
+const THEME_COLOR = '#00172d';
 
 export const metadata: Metadata = {
   title: 'Comparateur Brokers & Courtiers Bourse 2026 | Meilleur Broker France - VideoBourse',
   description: 'Comparez les meilleurs brokers, courtiers bourse et néobanques en France. Frais, commissions, avis et scores indépendants sur 40+ intermédiaires. Mis à jour 2026.',
   icons: {
-    icon: 'https://framerusercontent.com/images/qimvwYEjN00Vjzt7SSbnQfmuB4.svg',
-    shortcut: 'https://framerusercontent.com/images/qimvwYEjN00Vjzt7SSbnQfmuB4.svg',
-    apple: 'https://framerusercontent.com/images/qimvwYEjN00Vjzt7SSbnQfmuB4.svg',
+    icon: [
+      { url: 'https://videobourse.fr/wp-content/uploads/2024/01/cropped-VideoBourse-2024-2-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: 'https://videobourse.fr/wp-content/uploads/2024/01/cropped-VideoBourse-2024-2-192x192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: 'https://videobourse.fr/wp-content/uploads/2024/01/cropped-VideoBourse-2024-2-180x180.png',
   },
   openGraph: {
     type: 'website',
@@ -39,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: META_THEME_COLORS.light
+  themeColor: THEME_COLOR
 };
 
 export default async function RootLayout({
@@ -53,31 +50,15 @@ export default async function RootLayout({
   const themeToApply = isValidTheme ? activeThemeValue! : DEFAULT_THEME;
   return (
     <html lang='fr' suppressHydrationWarning data-theme={themeToApply}>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                if (localStorage.theme === 'dark' || ((!('theme' in localStorage) || localStorage.theme === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '${META_THEME_COLORS.dark}')
-                }
-              } catch (_) {}
-            `
-          }}
-        />
-      </head>
       <body
-        className={cn(
-          'bg-background overflow-x-hidden overscroll-none font-sans antialiased',
-          fontVariables
-        )}
+        className='bg-background overflow-x-hidden overscroll-none font-sans antialiased'
       >
         <NextTopLoader color='var(--primary)' showSpinner={false} />
         <NuqsAdapter>
           <ThemeProvider
             attribute='class'
-            defaultTheme='system'
-            enableSystem
+            defaultTheme='light'
+            forcedTheme='light'
             disableTransitionOnChange
             enableColorScheme
           >

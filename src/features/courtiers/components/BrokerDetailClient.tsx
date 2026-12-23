@@ -565,7 +565,7 @@ export function BrokerDetailClient({ broker: rawBroker, allBrokers }: { broker: 
         {/* Row 5: CTA buttons — flex row, each takes equal space, stacks naturally */}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <a href={`/comparatif/go/${broker.slug}`} target="_blank" rel="noopener noreferrer"
-            className="btn-primary"
+            className="btn-primary btn-cta"
             style={{ flex: "1 1 140px", padding: "11px 16px", fontSize: 13, gap: 6, justifyContent: "center", textAlign: "center" }}>
             Ouvrir un compte
             <ArrowUpRight size={13} />

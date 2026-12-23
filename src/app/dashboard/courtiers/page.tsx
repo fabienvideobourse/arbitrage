@@ -58,8 +58,9 @@ export default function CourtiersPage() {
   return (
     <PageContainer scrollable>
       <div className="flex flex-1 flex-col space-y-4">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold tracking-tight">Tous les intermédiaires</h1>
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Comparatif des courtiers, banques et plateformes crypto</h1>
+          <p className="vbs-lead">Frais, fiabilité, outils, envergure et support : une cinquantaine d&apos;intermédiaires comparés et notés par VideoBourse. Certains liens sont des liens partenaires.</p>
         </div>
         <div className="flex flex-col gap-6 lg:flex-row w-full overflow-x-clip">
           <BrokerFilters />

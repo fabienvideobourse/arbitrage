@@ -128,8 +128,8 @@ export default async function BrokerDetailPage({
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://videobourse.fr/comparatif/dashboard/courtiers' },
-          { '@type': 'ListItem', position: 2, name: catLabel.charAt(0).toUpperCase() + catLabel.slice(1) + 's', item: `https://videobourse.fr/comparatif/dashboard/courtiers?category=${broker.category}` },
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://videobourse.fr/' },
+          { '@type': 'ListItem', position: 2, name: 'Comparatif', item: 'https://videobourse.fr/comparatif/dashboard/courtiers' },
           { '@type': 'ListItem', position: 3, name: broker.name, item: url },
         ],
       },

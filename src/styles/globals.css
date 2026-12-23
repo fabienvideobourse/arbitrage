@@ -459,3 +459,102 @@
   line-height: 1;
   padding: 0;
 }
+
+/* ===================================================================
+   INTÉGRATION À VIDEOBOURSE.FR — mêmes couleurs, police, menu et pied de page
+   =================================================================== */
+[data-theme='mono'] {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --background: #ffffff;
+  --foreground: #2b3a4a;
+  --card: #ffffff;
+  --card-foreground: #2b3a4a;
+  --popover-foreground: #2b3a4a;
+  --primary: #1b4f8f;
+  --primary-foreground: #ffffff;
+  --ring: #1b4f8f;
+  --muted: #f2f6fb;
+  --muted-foreground: #566779;
+  --border: #dbe4ee;
+  --input: #dbe4ee;
+}
+:root { --text-faint: #6b7a8a; }
+body { background: #eaeaea; }
+.vbs-page { min-height: 100vh; background: #eaeaea; }
+.vbs-in { width: 100%; max-width: 1309px; margin: 0 auto; }
+
+.vbs-nav { position: sticky; top: 0; z-index: 60; background: #00172d; }
+.vbs-nav a { text-decoration: none; }
+.vbs-desktop ul { list-style: none; margin: 0; padding: 0; }
+.vbs-desktop > ul { display: flex; }
+.vbs-desktop > ul > li { position: relative; flex: 1 1 auto; text-align: center; }
+.vbs-desktop > ul > li > a {
+  display: flex; align-items: center; justify-content: center; gap: 6px; padding: 15px 10px;
+  font-size: 15px; line-height: 20px; color: rgba(255,255,255,.7); white-space: nowrap;
+}
+.vbs-desktop li:hover > a, .vbs-desktop a:focus-visible { color: #fff; }
+.vbs-desktop > ul > li.has-sub > a::after {
+  content: ''; border: 4px solid transparent; border-top-color: currentColor; margin-top: 4px; opacity: .6;
+}
+.vbs-desktop > ul > li > a.is-current { background: #5dade2; color: #fff; font-weight: 700; border-radius: 6px; }
+.vbs-desktop li ul {
+  display: none; position: absolute; left: 0; top: 100%; width: 210px; z-index: 5;
+  background: #00172d; text-align: left; box-shadow: 0 4px 10px rgba(0,0,0,.25);
+}
+.vbs-desktop li:hover > ul, .vbs-desktop li:focus-within > ul { display: block; }
+.vbs-desktop li li { position: relative; border-top: 1px solid rgba(255,255,255,.08); }
+.vbs-desktop li li a { display: block; padding: 10px 20px; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.7); }
+.vbs-desktop li li.has-sub > a { padding-right: 30px; }
+.vbs-desktop li li.has-sub > a::after {
+  content: ''; position: absolute; right: 12px; top: 16px; border: 4px solid transparent; border-left-color: currentColor;
+}
+.vbs-desktop li li ul { left: 100%; top: 0; }
+.vbs-desktop > ul > li:last-child > ul { left: auto; right: 0; }
+.vbs-desktop > ul > li:last-child ul ul { left: auto; right: 100%; }
+
+.vbs-mobile { display: none; position: relative; align-items: center; justify-content: space-between; height: 50px; padding: 0 15px; }
+.vbs-mobile > button { display: flex; flex-direction: column; gap: 5px; padding: 10px 0 10px 10px; background: none; border: 0; cursor: pointer; }
+.vbs-mobile > button span { width: 20px; height: 2px; background: #fff; }
+.vbs-mobile nav { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 50px); overflow-y: auto; background: #00172d; }
+.vbs-mobile nav a, .vbs-mobile summary { display: block; padding: 12px 20px; font-size: 15px; color: rgba(255,255,255,.85); border-top: 1px solid rgba(255,255,255,.08); cursor: pointer; }
+.vbs-mobile summary::after { content: '+'; float: right; }
+.vbs-mobile details[open] summary::after { content: '–'; }
+.vbs-mobile details a { padding-left: 36px; font-size: 14px; }
+
+.vbs-banner a, .vbs-banner img { display: block; width: 100%; }
+.vbs-banner img { height: auto; }
+
+.vbs-main { background: #fff; min-height: 60vh; padding-bottom: 32px; }
+.vbs-main h1, .vbs-main h2, .vbs-main h3 { color: #0b2545; }
+.vbs-main h1.text-2xl { font-size: 28px; line-height: 1.25; letter-spacing: 0; }
+.vbs-lead { margin-top: 6px; font-size: 15px; line-height: 1.6; color: #2b3a4a; }
+.vbs-tabs { display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--border); }
+.vbs-tabs nav { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.vbs-tabs nav::-webkit-scrollbar { display: none; }
+.vbs-tabs nav a { padding: 15px 14px 12px; font-size: 15px; font-weight: 500; white-space: nowrap; color: #3f5063; border-bottom: 3px solid transparent; }
+.vbs-tabs nav a:hover { color: #0b2545; }
+.vbs-tabs nav a.is-on { color: #0b2545; font-weight: 700; border-bottom-color: #1b4f8f; }
+.vbs-tabs button { display: flex; align-items: center; gap: 6px; padding: 7px 12px; font-size: 14px; color: #3f5063; background: #fff; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.btn-cta { background-color: #f4b400; color: #0b2545; font-weight: 700; }
+
+.vbs-footer { margin-top: 60px; font-size: 14px; line-height: 1.6; color: #666; }
+.vbs-footer-txt { background: #fff; padding: 50px 30px; }
+.vbs-footer-txt p { margin-bottom: 14px; }
+.vbs-footer-txt a { color: #666; text-decoration: underline; }
+.vbs-center { text-align: center; }
+.vbs-footer-bar { background: #33363b; color: rgba(255,255,255,.7); padding: 30px; }
+.vbs-footer-bar .vbs-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.vbs-social { display: flex; flex-wrap: wrap; gap: 6px; }
+.vbs-social a { color: rgba(255,255,255,.7); }
+.vbs-social a:hover { color: #fff; }
+
+@media (max-width: 1000px) {
+  .vbs-desktop { display: none; }
+  .vbs-mobile { display: flex; }
+}
+@media (max-width: 640px) {
+  .vbs-main h1.text-2xl { font-size: 22px; }
+  .vbs-tabs button span { display: none; }
+  .vbs-footer-txt { padding: 30px 15px; }
+}

@@ -24,7 +24,7 @@ export default async function OverViewLayout({ sales, pie_stats, bar_stats, area
     <PageContainer>
       <div className='flex flex-1 flex-col space-y-2'>
         <div className='flex items-center gap-3'>
-          <h2 className='text-2xl font-bold tracking-tight'>Comparatif VideoBourse — Vue d&apos;ensemble</h2>
+          <h1 className='text-2xl font-bold tracking-tight'>Vue d&apos;ensemble du comparatif</h1>
           <span className='rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'>Bêta</span>
         </div>
 
@@ -44,25 +44,25 @@ export default async function OverViewLayout({ sales, pie_stats, bar_stats, area
 
           <Card className='@container/card'>
             <CardHeader>
-              <CardDescription>Audience VideoBourse</CardDescription>
-              <CardTitle className='text-2xl font-semibold tabular-nums @[250px]/card:text-3xl'>90 000+</CardTitle>
-              <CardAction><Badge variant='outline'><IconTrendingUp />Qualifiée</Badge></CardAction>
+              <CardDescription>VideoBourse</CardDescription>
+              <CardTitle className='text-2xl font-semibold tabular-nums @[250px]/card:text-3xl'>Depuis 2007</CardTitle>
+              <CardAction><Badge variant='outline'><IconTrendingUp />Média</Badge></CardAction>
             </CardHeader>
             <CardFooter className='flex-col items-start gap-1.5 text-sm'>
-              <div className='line-clamp-1 flex gap-2 font-medium'>Investisseurs particuliers et pro <IconTrendingUp className='size-4' /></div>
-              <div className='text-muted-foreground'>18 ans de légitimité</div>
+              <div className='line-clamp-1 flex gap-2 font-medium'>Le média des investisseurs particuliers <IconTrendingUp className='size-4' /></div>
+              <div className='text-muted-foreground'>Vidéos, forum, formation et comparatif</div>
             </CardFooter>
           </Card>
 
           <Card className='@container/card'>
             <CardHeader>
-              <CardDescription>Indépendance</CardDescription>
-              <CardTitle className='text-2xl font-semibold tabular-nums @[250px]/card:text-3xl'>100%</CardTitle>
-              <CardAction><Badge variant='outline'><IconTrendingUp />Toujours</Badge></CardAction>
+              <CardDescription>Notation</CardDescription>
+              <CardTitle className='text-2xl font-semibold tabular-nums @[250px]/card:text-3xl'>5 critères</CardTitle>
+              <CardAction><Badge variant='outline'><IconTrendingUp />Note sur 10</Badge></CardAction>
             </CardHeader>
             <CardFooter className='flex-col items-start gap-1.5 text-sm'>
-              <div className='line-clamp-1 flex gap-2 font-medium'>Zéro conflit d&apos;intérêt <IconTrendingUp className='size-4' /></div>
-              <div className='text-muted-foreground'>Données objectives</div>
+              <div className='line-clamp-1 flex gap-2 font-medium'>Frais, fiabilité, outils, envergure, support <IconTrendingUp className='size-4' /></div>
+              <div className='text-muted-foreground'>Certains liens sont des liens partenaires</div>
             </CardFooter>
           </Card>
         </div>
