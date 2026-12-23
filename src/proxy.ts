@@ -17,6 +17,7 @@ const PUBLIC_POST = [
   /^\/api\/waitlist$/,
   /^\/api\/offers\/newsletter$/,
   /^\/api\/affiliate-clicks$/,
+  /^\/api\/track-click$/,
   /^\/api\/chat$/,
 ];
 
