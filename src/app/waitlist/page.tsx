@@ -3,7 +3,7 @@ import { WaitlistForm } from "./waitlist-form";
 import { WaitlistCount } from "./waitlist-count";
 
 export const metadata = {
-  title: "Combien vous coûte vraiment votre courtier ? Calculez vos frais cachés — Arbitrage by VideoBourse",
+  title: "Combien vous coûte vraiment votre courtier ? Calculez vos frais cachés | VideoBourse",
   description: "Droits de garde, frais de change, commissions cachées... La plupart des investisseurs paient des centaines d'euros de trop chaque année. Calculez vos vrais frais en 2 minutes.",
 };
 
@@ -14,7 +14,7 @@ export default function WaitlistPage() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/logo-light.svg" alt="ArbitrAge" className="h-6 w-auto" />
+          <img src="/comparatif/logos/videobourse.svg" alt="VideoBourse" className="h-6 w-auto" />
           <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
             <a href="#fonctionnalites" className="transition-colors hover:text-foreground">Fonctionnalités</a>
             <a href="#roadmap" className="transition-colors hover:text-foreground">Roadmap</a>
@@ -51,7 +51,7 @@ export default function WaitlistPage() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            ArbitrAge calcule combien vous coûte réellement votre courtier par an — et combien vous économiseriez ailleurs.
+            Le comparatif VideoBourse calcule combien vous coûte réellement votre courtier par an — et combien vous économiseriez ailleurs.
             <strong className="text-foreground"> Chaque euro de frais en moins, c&apos;est un euro qui compose pour vous.</strong>
           </p>
 
@@ -129,7 +129,7 @@ export default function WaitlistPage() {
             <a href="https://discord.gg/videobourse" target="_blank" rel="noopener noreferrer" className="group rounded-2xl border border-border/50 bg-card p-7 transition-all hover:border-primary/20 hover:shadow-lg">
               <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-[#5865F2]/10 text-xl">💬</div>
               <h3 className="mb-2 text-base font-semibold">Rejoignez le Discord VideoBourse</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">Accédez au channel #arbitrage-beta. Testez avant tout le monde, remontez vos retours, influencez les prochaines fonctionnalités.</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">Accédez au salon Discord dédié. Testez avant tout le monde, remontez vos retours, influencez les prochaines fonctionnalités.</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">Rejoindre →</span>
             </a>
             <a href="https://youtube.com/@videobourse" target="_blank" rel="noopener noreferrer" className="group rounded-2xl border border-border/50 bg-card p-7 transition-all hover:border-primary/20 hover:shadow-lg">
@@ -160,10 +160,10 @@ export default function WaitlistPage() {
         <div className="mx-auto max-w-5xl px-6">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logos/logo-light.svg" alt="ArbitrAge" className="h-5 w-auto" />
+            <img src="/comparatif/logos/videobourse.svg" alt="VideoBourse" className="h-5 w-auto" />
             <p className="text-sm text-muted-foreground">fabien@videobourse.fr</p>
           </div>
-          <p className="mt-6 text-center text-xs text-muted-foreground/50">© 2026 ArbitrAge by VideoBourse. Tous droits réservés.</p>
+          <p className="mt-6 text-center text-xs text-muted-foreground/50">© 2026 VideoBourse. Tous droits réservés.</p>
         </div>
       </footer>
     </div>

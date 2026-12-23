@@ -9,8 +9,8 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
-  title: 'Arbitrage by VideoBourse',
-  description: 'Comparez courtiers, néobanques, brokers CFD et plateformes crypto en France. Frais, scores et avis indépendants sur 40+ intermédiaires.',
+  title: 'Comparatif VideoBourse',
+  description: 'Comparez courtiers, néobanques, brokers CFD et plateformes crypto en France. Frais, scores et avis sur 40+ intermédiaires.',
   // Pas de noindex global — chaque page définit ses propres robots
 };
 

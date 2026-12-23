@@ -208,7 +208,7 @@ export function ChatbotWidget() {
               }}>AI</div>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: "#fff" }}>Conseiller IA</div>
-                <div style={{ fontSize: 10, color: "rgba(255,255,255,0.75)" }}>VideoBourse · ArbitrAge</div>
+                <div style={{ fontSize: 10, color: "rgba(255,255,255,0.75)" }}>Comparatif VideoBourse</div>
               </div>
             </div>
             <div style={{ display: "flex", gap: 4 }}>

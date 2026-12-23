@@ -38,13 +38,13 @@ export async function generateMetadata({
 
   if (!broker) {
     return {
-      title: 'Intermédiaire introuvable — Arbitrage by VideoBourse',
+      title: 'Intermédiaire introuvable | VideoBourse',
       description: 'Fiche intermédiaire non trouvée.',
     };
   }
 
   const catLabel = CAT_LABELS[broker.category] || broker.category;
-  const title = `${broker.name} avis ${new Date().getFullYear()} — frais, commissions et comparatif | Arbitrage`;
+  const title = `${broker.name} avis ${new Date().getFullYear()} — frais, commissions et comparatif | VideoBourse`;
   const description = `Avis complet sur ${broker.name} : frais de courtage, commissions, scores, régulation et comparatif avec les meilleurs ${catLabel}s. Fondé en ${broker.founded || 'N/A'} — ${broker.tagline}`;
   const url = `https://videobourse.fr/comparatif/dashboard/courtiers/${slug}`;
 
@@ -61,7 +61,7 @@ export async function generateMetadata({
       `comparateur ${catLabel}`,
       'courtier bourse france',
       'comparateur courtier',
-      'arbitrage videobourse',
+      'comparatif videobourse',
     ],
     openGraph: {
       type: 'website',
@@ -73,7 +73,7 @@ export async function generateMetadata({
           url: (broker as any).logo_url || 'https://framerusercontent.com/images/cB9wgyzc0EYXTdSFxeCpMyXx7zg.png',
           width: 1200,
           height: 630,
-          alt: `${broker.name} — Arbitrage by VideoBourse`,
+          alt: `${broker.name} — comparatif VideoBourse`,
         },
       ],
     },

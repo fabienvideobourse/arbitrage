@@ -95,7 +95,7 @@ export const Icons = {
   profile: IconUser,
   notification: IconBell,
   chat: IconMessage,
-  // New icons for ArbitrAge nav
+  // New icons for the comparator nav
   chartBar: IconChartBar,
   compare: IconArrowsExchange,
   bolt: IconBolt,
