@@ -7,6 +7,7 @@ import { cookies } from 'next/headers';
 import NextTopLoader from 'nextjs-toploader';
 import Script from 'next/script';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
+import { CHUNK_HEAL } from '@/lib/chunk-heal';
 import '../styles/globals.css';
 
 const THEME_COLOR = '#00172d';
@@ -53,6 +54,7 @@ export default async function RootLayout({
       <body
         className='bg-background overflow-x-hidden overscroll-none font-sans antialiased'
       >
+        <script dangerouslySetInnerHTML={{ __html: CHUNK_HEAL }} />
         <NextTopLoader color='var(--primary)' showSpinner={false} />
         <NuqsAdapter>
           <ThemeProvider
