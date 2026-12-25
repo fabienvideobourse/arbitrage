@@ -15,20 +15,20 @@ const routeMapping: Record<string, BreadcrumbItem[]> = {
     { title: 'Tableau de bord', link: '/comparatif/dashboard/overview' },
     { title: 'Vue d\'ensemble', link: '/comparatif/dashboard/overview' }
   ],
-  '/dashboard/courtiers': [
+  '/brokers': [
     { title: 'Accueil', link: '/comparatif' },
     { title: 'Tableau de bord', link: '/comparatif/dashboard/overview' },
-    { title: 'Intermédiaires', link: '/comparatif/dashboard/courtiers' }
+    { title: 'Intermédiaires', link: '/comparatif/brokers' }
   ],
-  '/dashboard/comparer': [
+  '/simulateur-frais': [
     { title: 'Accueil', link: '/comparatif' },
     { title: 'Tableau de bord', link: '/comparatif/dashboard/overview' },
-    { title: 'Comparer', link: '/comparatif/dashboard/comparer' }
+    { title: 'Comparer', link: '/comparatif/simulateur-frais' }
   ],
-  '/dashboard/comparer/resultats': [
+  '/simulateur-frais/resultats': [
     { title: 'Accueil', link: '/comparatif' },
-    { title: 'Comparer', link: '/comparatif/dashboard/comparer' },
-    { title: 'Résultats', link: '/comparatif/dashboard/comparer/resultats' }
+    { title: 'Comparer', link: '/comparatif/simulateur-frais' },
+    { title: 'Résultats', link: '/comparatif/simulateur-frais/resultats' }
   ],
   '/dashboard/etf': [
     { title: 'Accueil', link: '/comparatif' },
@@ -166,7 +166,7 @@ export function useBreadcrumbs() {
       if (knownNames[key]) label = knownNames[key];
       return [
         { title: 'Accueil', link: '/comparatif' },
-        { title: 'Intermédiaires', link: '/comparatif/dashboard/courtiers' },
+        { title: 'Intermédiaires', link: '/comparatif/brokers' },
         { title: label, link: pathname }
       ];
     }

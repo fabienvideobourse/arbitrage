@@ -92,7 +92,7 @@ export function CompareWizard() {
       orderAmount:    String(config.orderAmount),
       ordersPerMonth: String(config.ordersPerMonth),
     });
-    router.push(`/dashboard/comparer/resultats?${params.toString()}`);
+    router.push(`/simulateur-frais/resultats?${params.toString()}`);
   };
 
   return (

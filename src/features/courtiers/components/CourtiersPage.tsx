@@ -28,7 +28,7 @@ export async function CourtiersPage({ page, showAll = false }: { page: GroupPage
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://videobourse.fr/' },
-          { '@type': 'ListItem', position: 2, name: 'Comparatif', item: `${BASE}/dashboard/courtiers` },
+          { '@type': 'ListItem', position: 2, name: 'Comparatif', item: `${BASE}/brokers` },
           ...(isMain || showAll ? [] : [{ '@type': 'ListItem', position: 3, name: page.tab, item: `${BASE}${page.path}` }]),
         ],
       },
@@ -61,7 +61,7 @@ export async function CourtiersPage({ page, showAll = false }: { page: GroupPage
           {GROUP_PAGES.map((g) => (
             <Link key={g.key} href={g.path} prefetch={false} aria-current={!showAll && g.key === page.key ? 'page' : undefined}>{g.tab}</Link>
           ))}
-          <Link href='/dashboard/courtiers?category=all' prefetch={false} aria-current={showAll ? 'page' : undefined}>Tout afficher</Link>
+          <Link href='/brokers?category=all' prefetch={false} aria-current={showAll ? 'page' : undefined}>Tout afficher</Link>
         </nav>
 
         {picks.length > 0 && (

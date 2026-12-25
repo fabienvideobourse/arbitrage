@@ -15,8 +15,8 @@ export const navItems: NavItem[] = [
     icon: 'bank',
     isActive: true,
     items: [
-      { title: 'Tous les acteurs', url: '/dashboard/courtiers', icon: 'product', shortcut: ['c', 'c'] },
-      { title: 'Comparer', url: '/dashboard/comparer', icon: 'compare', shortcut: ['k', 'k'] }
+      { title: 'Tous les acteurs', url: '/brokers', icon: 'product', shortcut: ['c', 'c'] },
+      { title: 'Comparer', url: '/simulateur-frais', icon: 'compare', shortcut: ['k', 'k'] }
     ]
   },
   {

@@ -71,7 +71,7 @@ function ClickCards({ section, accentColor = "bg-primary" }: { section: ClickSec
           section.byBroker.slice(0, 10).map(({ broker_id, broker_name, total }) => (
             <div key={broker_id} className="flex items-center gap-3 py-1.5">
               <a
-                href={`/dashboard/courtiers/${broker_id}`}
+                href={`/avis/${broker_id}`}
                 className="text-sm text-muted-foreground hover:text-primary truncate flex-1 min-w-0 transition-colors"
               >
                 {broker_name}

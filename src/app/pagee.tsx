@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { IconChevronRight, IconChartBar, IconRobot, IconArrowsExchange, IconBolt, IconShield, IconWorld, IconCheck, IconX, IconArrowRight, IconStar } from '@tabler/icons-react';
 
 const TOOLS = [
-  { icon: IconBolt, title: 'Comparateur de courtiers', desc: 'Frais de courtage, droits de garde, frais de change, inactivité. Tous les intermédiaires analysés en profondeur.', href: '/dashboard/courtiers', accent: 'from-blue-500/10 to-blue-600/5' },
+  { icon: IconBolt, title: 'Comparateur de courtiers', desc: 'Frais de courtage, droits de garde, frais de change, inactivité. Tous les intermédiaires analysés en profondeur.', href: '/brokers', accent: 'from-blue-500/10 to-blue-600/5' },
   { icon: IconRobot, title: 'Conseiller IA', desc: 'Posez n\'importe quelle question financière. Réponses sourcées sur nos données vérifiées.', href: '/dashboard/conseiller-ia', accent: 'from-violet-500/10 to-violet-600/5' },
   { icon: IconChartBar, title: 'Analyseur ETF', desc: 'TER, tracking différence, éligibilité PEA. Le combo optimal courtier × émetteur calculé pour vous.', href: '/dashboard/etf', accent: 'from-emerald-500/10 to-emerald-600/5' },
-  { icon: IconArrowsExchange, title: 'Simulateur FIRE / DCA', desc: 'Visualisez l\'impact réel des frais sur 10, 20, 30 ans. La différence entre courtiers est vertigineuse.', href: '/dashboard/comparer', accent: 'from-amber-500/10 to-amber-600/5' },
+  { icon: IconArrowsExchange, title: 'Simulateur FIRE / DCA', desc: 'Visualisez l\'impact réel des frais sur 10, 20, 30 ans. La différence entre courtiers est vertigineuse.', href: '/simulateur-frais', accent: 'from-amber-500/10 to-amber-600/5' },
 ];
 
 // Stats are loaded dynamically from Supabase via getContent()
@@ -91,7 +91,7 @@ export default async function LandingPage() {
         </p>
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
-          <Link href="/dashboard/courtiers" className="group flex h-12 items-center gap-2 rounded-xl bg-primary px-8 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:shadow-xl hover:shadow-primary/30">
+          <Link href="/brokers" className="group flex h-12 items-center gap-2 rounded-xl bg-primary px-8 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:shadow-xl hover:shadow-primary/30">
             Comparer gratuitement
             <IconChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
@@ -106,9 +106,9 @@ export default async function LandingPage() {
           <p className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">Je cherche à comparer…</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {[
-              { icon: IconChartBar,       label: "Courtiers bourse",      sub: "PEA, CTO, actions, ETF",        href: "/dashboard/courtiers?category=broker"    },
-              { icon: IconWorld,          label: "Banques & néobanques",   sub: "Compte courant, carte, épargne", href: "/dashboard/courtiers?category=bank"      },
-              { icon: IconArrowsExchange, label: "Exchanges crypto",       sub: "Bitcoin, staking, DCA",          href: "/dashboard/courtiers?category=crypto"   },
+              { icon: IconChartBar,       label: "Courtiers bourse",      sub: "PEA, CTO, actions, ETF",        href: "/brokers?category=broker"    },
+              { icon: IconWorld,          label: "Banques & néobanques",   sub: "Compte courant, carte, épargne", href: "/brokers?category=bank"      },
+              { icon: IconArrowsExchange, label: "Exchanges crypto",       sub: "Bitcoin, staking, DCA",          href: "/brokers?category=crypto"   },
             ].map(({ icon: Icon, label, sub, href }) => (
               <Link key={label} href={href}
                 className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/50 px-4 py-3 text-left transition-all hover:border-primary/40 hover:bg-muted/50 backdrop-blur-sm">
@@ -288,7 +288,7 @@ export default async function LandingPage() {
               <p className="mt-4 text-lg opacity-60">
                 {content.cta_subtitle}
               </p>
-              <Link href="/dashboard/courtiers"
+              <Link href="/brokers"
                 className="mt-8 inline-flex h-14 items-center gap-2 rounded-xl bg-background px-12 text-lg font-bold text-foreground shadow-lg transition-all hover:shadow-xl">
                 Lancer la comparaison
                 <IconChevronRight className="size-5" />
@@ -307,7 +307,7 @@ export default async function LandingPage() {
               <img src="/logos/logo-light.svg" alt="ArbitrAge" className="h-5 w-auto" />
             </div>
             <div className="flex gap-8 text-sm text-muted-foreground">
-              <Link href="/dashboard/courtiers" className="hover:text-foreground">Courtiers</Link>
+              <Link href="/brokers" className="hover:text-foreground">Courtiers</Link>
               <Link href="/dashboard/etf" className="hover:text-foreground">ETF</Link>
               <Link href="/dashboard/conseiller-ia" className="hover:text-foreground">Conseiller IA</Link>
               <a href="https://videobourse.fr" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">VideoBourse</a>

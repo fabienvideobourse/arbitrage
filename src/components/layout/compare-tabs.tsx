@@ -7,8 +7,8 @@ import { IconSearch } from '@tabler/icons-react';
 import { GROUP_PAGES } from '@/lib/broker-groups-content';
 
 const TABS = [
-  { label: 'Comparatif', href: '/dashboard/courtiers' },
-  { label: 'Simulateur de frais', href: '/dashboard/comparer' },
+  { label: 'Comparatif', href: '/brokers' },
+  { label: 'Simulateur de frais', href: '/simulateur-frais' },
   { label: 'Par actif', href: '/dashboard/par-actif' },
   { label: 'Conseiller IA', href: '/dashboard/conseiller-ia' },
   { label: 'Offres', href: '/dashboard/offres' },
@@ -22,7 +22,7 @@ export function CompareTabs() {
     <div className='vbs-tabs'>
       <nav aria-label='Rubriques du comparatif'>
         {TABS.map((t) => {
-          const on = pathname.startsWith(t.href) || (t.href === '/dashboard/courtiers' && (pathname === '/' || GROUP_PAGES.some((g) => g.path === pathname)));
+          const on = pathname.startsWith(t.href) || (t.href === '/brokers' && (pathname === '/' || pathname.startsWith('/avis/') || GROUP_PAGES.some((g) => g.path === pathname)));
           return (
             <Link key={t.href} href={t.href} className={on ? 'is-on' : undefined} aria-current={on ? 'page' : undefined}>
               {t.label}

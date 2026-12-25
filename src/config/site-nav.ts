@@ -31,7 +31,7 @@ export const siteNav: SiteNavItem[] = [
     { label: 'Formations partenaires', href: `${S}/formations-partenaires/` },
     { label: 'Comptes Démos Trading', href: `${S}/brokers-et-courtiers/compte-demo/` },
   ]},
-  { label: 'Comparatif', href: '/comparatif/dashboard/courtiers' },
+  { label: 'Comparatif', href: '/comparatif/brokers' },
   { label: 'Outils', href: `${S}/cours-de-bourse-direct/`, items: [
     { label: 'Plateformes', href: `${S}/plateformes-de-trading/`, items: [
       { label: 'ProRealTime', href: `${S}/plateformes-de-trading/prorealtime/` },
@@ -51,7 +51,7 @@ export const siteNav: SiteNavItem[] = [
     { label: 'Devenir partenaire ou annonceur sur VideoBourse', href: `${S}/annonceurs/` },
   ]},
   { label: 'La Structure', href: `${S}/lastructure/` },
-  { label: 'Trader / Investir', href: '/comparatif/dashboard/courtiers', items: [
+  { label: 'Trader / Investir', href: '/comparatif/brokers', items: [
     { label: 'Interactive Brokers', href: 'https://www.prorealtime.com/fr/partner-redirect/ib_offer?from=videobourse2026', external: true },
     { label: 'Bourse Direct', href: BOURSE_DIRECT, external: true },
     { label: 'Guides courtiers', href: `${S}/quel-courtier-pour-prorealtime/`, items: [

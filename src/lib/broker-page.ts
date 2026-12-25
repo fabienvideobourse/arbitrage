@@ -14,5 +14,5 @@ export const AVIS_PAGES: Record<string, string> = {
 
 /** Adresse complète de la page d'un courtier (à utiliser dans un <a>, pas un <Link>). */
 export function brokerPageUrl(slug: string): string {
-  return AVIS_PAGES[slug] ?? `/comparatif/dashboard/courtiers/${slug}`;
+  return AVIS_PAGES[slug] ?? `/comparatif/avis/${slug}`;
 }

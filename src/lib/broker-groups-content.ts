@@ -17,10 +17,10 @@ const YEAR = 2027;
 
 export const GROUP_PAGES: GroupPage[] = [
   {
-    key: 'trade', path: '/dashboard/courtiers', tab: 'Tous les courtiers',
-    title: `Comparatif courtiers en bourse et brokers ${YEAR} : frais et avis | VideoBourse`,
-    description: `Comparez les courtiers en bourse et brokers accessibles en France : coût d'un ordre, frais de change, PEA, CFD, options, futures, plateformes et fiscalité.`,
-    h1: `Comparatif des courtiers en bourse et brokers ${YEAR}`,
+    key: 'trade', path: '/brokers', tab: 'Tous les brokers',
+    title: `Comparatif brokers et courtiers en bourse ${YEAR} : frais et avis | VideoBourse`,
+    description: `Comparez les brokers et courtiers en bourse accessibles en France : coût d'un ordre, frais de change, PEA, CFD, options, futures, plateformes et fiscalité.`,
+    h1: `Comparatif des brokers et courtiers en bourse ${YEAR}`,
     lead: `Frais réels, produits, plateformes et fiscalité : trouvez le courtier adapté à votre façon d'investir ou de trader. Certains liens sont des liens partenaires.`,
     sections: [
       { h2: 'Comment choisir son courtier en bourse ?', p: [

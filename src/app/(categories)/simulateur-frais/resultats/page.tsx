@@ -33,7 +33,7 @@ async function ResultsContent({ searchParams }: { searchParams: Record<string, s
   return (
     <PageContainer scrollable>
       <div className="flex flex-1 flex-col space-y-6">
-        <Link href="/dashboard/comparer" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+        <Link href="/simulateur-frais" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <IconChevronLeft className="size-4" /> Modifier la configuration
         </Link>
         <h2 className="text-2xl font-bold tracking-tight">

@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
       {
         // LP = page tous les acteurs (plus de landing Framer)
         source: '/',
-        destination: '/dashboard/courtiers',
+        destination: '/brokers',
       },
     ];
   },
@@ -51,11 +51,14 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // Fiches remplacées par la page « Avis » du site : une seule page par courtier
-      ...Object.entries(AVIS_PAGES).map(([slug, destination]) => ({
-        source: `/dashboard/courtiers/${slug}`,
-        destination,
-        statusCode: 301 as const,
-      })),
+      ...Object.entries(AVIS_PAGES).flatMap(([slug, destination]) =>
+        [`/dashboard/courtiers/${slug}`, `/avis/${slug}`].map((source) => ({ source, destination, statusCode: 301 as const })),
+      ),
+      // Anciennes adresses (avant le 26/12/2026)
+      { source: '/dashboard/courtiers/:slug', destination: '/avis/:slug', statusCode: 301 as const },
+      { source: '/dashboard/courtiers', destination: '/brokers', statusCode: 301 as const },
+      { source: '/dashboard/comparer', destination: '/simulateur-frais', statusCode: 301 as const },
+      { source: '/dashboard/comparer/resultats', destination: '/simulateur-frais/resultats', statusCode: 301 as const },
     ];
   },
 };

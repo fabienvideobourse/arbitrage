@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: g.key === 'trade' ? 1.0 : 0.9,
     })),
     {
-      url: `${BASE}/dashboard/comparer`,
+      url: `${BASE}/simulateur-frais`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7,
@@ -48,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (data && data.length > 0) {
       // Les courtiers qui ont une page « Avis » sont dans le sitemap du site
       brokerPages = data.filter((b) => !AVIS_PAGES[b.slug]).map((b) => ({
-        url: `${BASE}/dashboard/courtiers/${b.slug}`,
+        url: `${BASE}/avis/${b.slug}`,
         lastModified: b.updated_at ? new Date(b.updated_at) : now,
         changeFrequency: 'weekly' as const,
         priority: 0.9,
