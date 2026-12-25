@@ -28,7 +28,7 @@ export const GROUP_PAGES: GroupPage[] = [
         `Pour trader activement, la plateforme, la qualité d'exécution et le coût total (commission, spread, frais de nuit) comptent davantage que l'offre de bienvenue. Pensez aussi à la fiscalité : un courtier qui fournit un IFU prépare votre déclaration, alors qu'un compte ouvert à l'étranger se déclare chaque année avec le formulaire 3916.`,
       ] },
       { h2: 'Comment sont notés les courtiers ?', p: [
-        `La note sur 10 est la moyenne de cinq critères : frais, fiabilité, interface, envergure de l'offre et support. Un partenariat ne modifie ni la note ni l'ordre du classement. Les frais viennent des grilles tarifaires des courtiers : vérifiez-les sur leur site avant d'ouvrir un compte, car elles changent régulièrement.`,
+        `La note sur 10 est la moyenne de cinq critères : frais, fiabilité, interface, envergure de l'offre et support. VideoBourse perçoit une rémunération de certains courtiers quand un compte est ouvert depuis ses liens, et la sélection par profil en haut de page est un choix de la rédaction. Les frais viennent des grilles tarifaires des courtiers : vérifiez-les sur leur site avant d'ouvrir un compte, car elles changent régulièrement.`,
       ] },
     ],
     faq: [

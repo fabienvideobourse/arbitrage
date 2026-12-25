@@ -270,7 +270,7 @@ const TABLE_COLS: Record<string, TableCol[]> = {
   cfd: [
     { key:"spread",   label:"EUR/USD",       getValue:(b) => spread(b, "spread_forex") },
     { key:"indices",  label:"Indices",       getValue:(b) => spread(b, "spread_indices") },
-    { key:"com",      label:"Commission",    getValue:(b) => { const f = b.fees as any; const c = f?.commission_razor?.montant ?? f?.commission_forex?.montant ?? f?.commission_raw?.montant; return c ? `${String(c).replace(".", ",")} $/lot` : "Aucune"; } },
+    { key:"com",      label:"Commission",    getValue:(b) => { const f = b.fees as any; const c = f?.commission_razor?.montant ?? f?.commission_forex?.montant ?? f?.commission_raw?.montant; return c ? `${String(c).replace(".", ",")} $/lot` : f?.spread_forex ? "Aucune" : "—"; } },
     { key:"overnight",label:"Frais de nuit", getValue:(b) => { const v = (b.fees as any)?.overnight?.montant; return v != null ? `${String(v).replace(".", ",")} %` : "—"; } },
     { key:"plat",     label:"Plateformes",   getValue:platformText },
     { key:"inact",    label:"Inactivité",    getValue:(b) => b.inactivity_fee ? `Oui, dès ${b.inactivity_fee} €` : "Aucun" },

@@ -17,8 +17,8 @@ const ACCOUNTS = [
 
 // Enveloppes proposées selon la rubrique ouverte
 function accountsFor(group: GroupKey) {
-  if (group === "crypto" || group === "pea") return [];
-  if (group === "trade" || group === "cto" || group === "cfd" || group === "derives") {
+  if (group === "crypto" || group === "pea" || group === "cfd") return [];
+  if (group === "trade" || group === "cto" || group === "derives") {
     return ACCOUNTS.filter((a) => a.value !== "AV" && a.value !== "PER");
   }
   return ACCOUNTS;
