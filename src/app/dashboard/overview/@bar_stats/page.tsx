@@ -5,6 +5,7 @@ async function getBrokerScores() {
   try {
     const { data } = await supabase.from('brokers')
       .select('name, slug, score_overall, score_fees')
+      .eq('is_visible', true)
       .gt('score_overall', 0)
       .order('score_overall', { ascending: false })
       .limit(8);

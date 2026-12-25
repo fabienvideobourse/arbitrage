@@ -8,7 +8,7 @@ const CAT_LABELS: Record<string, string> = {
 
 async function getCategoryData() {
   try {
-    const { data } = await supabase.from('brokers').select('category');
+    const { data } = await supabase.from('brokers').select('category').eq('is_visible', true);
     if (!data || data.length === 0) throw new Error('empty');
     const counts: Record<string, number> = {};
     data.forEach(b => { counts[b.category] = (counts[b.category] || 0) + 1; });

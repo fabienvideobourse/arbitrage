@@ -9,7 +9,8 @@ async function getStats() {
   try {
     const { count: brokerCount } = await supabase
       .from('brokers')
-      .select('*', { count: 'exact', head: true });
+      .select('*', { count: 'exact', head: true })
+      .eq('is_visible', true);
     return { brokerCount: brokerCount ?? 12 };
   } catch {
     return { brokerCount: 12 };

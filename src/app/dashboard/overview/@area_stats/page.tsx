@@ -19,7 +19,8 @@ async function getDataQuality() {
   try {
     const { data } = await supabase
       .from('brokers')
-      .select('score_overall,score_fees,score_ux,score_reliability,score_envergure,score_support,trustpilot_score,fees,pros,cons');
+      .select('score_overall,score_fees,score_ux,score_reliability,score_envergure,score_support,trustpilot_score,fees,pros,cons')
+      .eq('is_visible', true);
 
     // On vérifie si data existe et n'est pas vide
     if (!data || data.length === 0) throw new Error('empty');

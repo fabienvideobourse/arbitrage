@@ -7,6 +7,9 @@ export const AVIS_PAGES: Record<string, string> = {
   'saxo-banque':         'https://videobourse.fr/avis-saxo-banque/',
   'interactive-brokers': 'https://videobourse.fr/avis-interactive-brokers/',
   'xtb':                 'https://videobourse.fr/avis-xtb/',
+  'pepperstone':         'https://videobourse.fr/avis-pepperstone/',
+  'darwinex':            'https://videobourse.fr/avis-darwinex/',
+  'etoro':               'https://videobourse.fr/avis-etoro/',
 };
 
 /** Adresse complète de la page d'un courtier (à utiliser dans un <a>, pas un <Link>). */
