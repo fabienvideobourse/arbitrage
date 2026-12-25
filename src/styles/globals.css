@@ -497,7 +497,9 @@ body { background: #eaeaea; }
 .vbs-desktop > ul > li.has-sub > a::after {
   content: ''; border: 4px solid transparent; border-top-color: currentColor; margin-top: 4px; opacity: .6;
 }
-.vbs-desktop > ul > li > a.is-current { background: #5dade2; color: #fff; font-weight: 700; border-radius: 6px; }
+.vbs-desktop > ul > li:has(> a.is-current) { display: flex; align-items: center; justify-content: center; }
+.vbs-desktop > ul > li > a.is-current { flex: 0 0 auto; width: auto; height: auto; padding: 7px 20px; line-height: 20px; background: #f4b400; color: #0b2545; font-weight: 700; border-radius: 8px; }
+.vbs-desktop > ul > li > a.is-current:hover { background: #e0a600; color: #0b2545; }
 .vbs-desktop li ul {
   display: none; position: absolute; left: 0; top: 100%; width: 210px; z-index: 5;
   background: #00172d; text-align: left; box-shadow: 0 4px 10px rgba(0,0,0,.25);
