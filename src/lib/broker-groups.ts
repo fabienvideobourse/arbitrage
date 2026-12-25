@@ -70,5 +70,5 @@ const PLATFORM_NAMES: Record<string, string> = {
 };
 export function platformText(b: Broker): string {
   const n = (((b as any).platforms || []) as string[]).map((p) => PLATFORM_NAMES[p]).filter((p, i, a) => p && a.indexOf(p) === i);
-  return n.length ? n.slice(0, 3).join(', ') : 'Maison';
+  return n.length ? n.slice(0, 2).join(', ') : 'Maison';
 }

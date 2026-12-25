@@ -186,14 +186,14 @@ export function BrokerGrid({ group, initialBrokers }: { group: GroupKey; initial
         </button>
       </div>
       {/* Compteur résultats + toggle vue pleine largeur */}
-      <div className="flex flex-col gap-2">
-        <p className="text-xs text-muted-foreground">{filtered.length} {group === "crypto" ? "plateforme" : ["neobanque", "bank"].includes(group) ? "établissement" : group === "insurance" ? "contrat" : group === "all" ? "acteur" : "courtier"}{filtered.length !== 1 ? "s" : ""} comparé{filtered.length !== 1 ? "s" : ""}</p>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-muted-foreground">{filtered.length} {group === "crypto" ? "plateforme" : ["neobanque", "bank"].includes(group) ? "établissement" : group === "insurance" ? "contrat" : group === "all" ? "acteur" : "courtier"}{filtered.length !== 1 ? "s" : ""} comparé{filtered.length !== 1 ? "s" : ""}</p>
+        <div style={{ display: "grid", gridTemplateColumns: "auto auto", gap: 6 }}>
           <button
             onClick={() => setViewMode("cards")}
             style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-              padding: "10px 16px", borderRadius: 10, cursor: "pointer",
+              padding: "6px 14px", borderRadius: 8, cursor: "pointer",
               border: `2px solid ${viewMode === "cards" ? "var(--accent)" : "var(--border)"}`,
               backgroundColor: viewMode === "cards" ? "var(--accent)" : "var(--surface)",
               color: viewMode === "cards" ? "#fff" : "var(--text-muted)",
@@ -207,7 +207,7 @@ export function BrokerGrid({ group, initialBrokers }: { group: GroupKey; initial
             onClick={() => setViewMode("table")}
             style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-              padding: "10px 16px", borderRadius: 10,
+              padding: "6px 14px", borderRadius: 8,
               cursor: "pointer",
               border: `2px solid ${viewMode === "table" ? "var(--accent)" : "var(--border)"}`,
               backgroundColor: viewMode === "table" ? "var(--accent)" : "var(--surface)",
@@ -348,7 +348,7 @@ function BrokerTableView({ brokers, category }: { brokers: Broker[]; category: s
                 {col.label}<SortIcon col={col.key} />
               </th>
             ))}
-            <th style={{ width:90 }} aria-label="Ouvrir un compte" />
+            <th className="vbs-sticky" aria-label="Ouvrir un compte" />
           </tr>
         </thead>
         <tbody>
@@ -386,7 +386,7 @@ function BrokerTableView({ brokers, category }: { brokers: Broker[]; category: s
                 const ok = val==="Gratuit"||val==="Aucun"||val==="Aucune"||val==="0 €"||val==="Oui";
                 return <td key={col.key} style={{ padding:"10px 10px", textAlign:"right", fontSize:12, fontWeight: ok?600:500, color: ok?"var(--positive,#22c55e)":val==="—"?"var(--text-faint)":"var(--text-muted)", whiteSpace:"nowrap" }}>{val}</td>;
               })}
-              <td style={{ padding:"8px 10px", textAlign:"right" }}>
+              <td className="vbs-sticky">
                 <a href={`/comparatif/go/${broker.slug}?src=tableau`} target="_blank" rel="noopener sponsored" className="btn-primary btn-cta" style={{ padding:"5px 12px", fontSize:12 }}>Ouvrir</a>
               </td>
             </tr>
