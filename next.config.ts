@@ -47,7 +47,7 @@ const nextConfig: NextConfig = {
       {
         // Ancienne URL → nouvelle URL filtrée Futures
         source: '/comparatif-brokers-futures',
-        destination: '/dashboard/courtiers?accountType=FUTURES+OPTIONS',
+        destination: '/brokers-options-futures',
         permanent: true,
       },
       // Fiches remplacées par la page « Avis » du site : une seule page par courtier

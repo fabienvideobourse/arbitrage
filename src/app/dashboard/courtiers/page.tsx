@@ -1,72 +1,18 @@
-import PageContainer from '@/components/layout/page-container';
-import { BrokerGrid } from '@/features/courtiers/components/BrokerGrid';
-import { BrokerFilters } from '@/features/courtiers/components/BrokerFilters';
 import type { Metadata } from 'next';
+import { permanentRedirect } from 'next/navigation';
+import { CourtiersPage } from '@/features/courtiers/components/CourtiersPage';
+import { OLD_CATEGORY, TRADE_PAGE } from '@/lib/broker-groups-content';
+import { groupMetadata } from '@/lib/group-metadata';
 
-export const metadata: Metadata = {
-  title: 'Comparatif courtiers bourse, brokers et néobanques 2027 | VideoBourse',
-  description: 'Comparez les meilleurs courtiers bourse, néobanques, brokers CFD Forex et plateformes crypto en France. Frais, commissions, avis Trustpilot et scores sur plus de 40 intermédiaires financiers.',
-  keywords: [
-    'comparateur courtier bourse france',
-    'meilleur courtier bourse',
-    'meilleur broker',
-    'meilleur broker 2026',
-    'meilleur courtier 2026',
-    'meilleur compte-titres',
-    'meilleure neobanque',
-    'meilleure neobanque 2026',
-    'meilleure banque',
-    'meilleure banque 2026',
-    'meilleure assurance-vie',
-    'meilleure assurance-vie 2026',
-    'meilleur contrat assurance-vie',
-    'classement courtier bourse',
-    'classement broker france',
-    'comparateur courtier',
-    'comparateur broker',
-    'comparateur neobanque',
-    'frais courtage comparatif',
-    'comparateur broker cfd forex',
-    'comparateur plateforme crypto france',
-    'frais interactive brokers',
-    'frais fortuneo',
-    'frais degiro',
-    'frais trade republic',
-    'comparateur assurance vie',
-    'comparatif videobourse',
-    'videobourse comparateur',
-  ],
-  openGraph: {
-    type: 'website',
-    title: 'Comparatif courtiers bourse, brokers et néobanques 2027 | VideoBourse',
-    description: 'Comparez les meilleurs courtiers bourse, néobanques, brokers CFD et plateformes crypto en France. Frais, scores et avis sur 40+ intermédiaires.',
-    url: 'https://videobourse.fr/comparatif/dashboard/courtiers',
-    images: [{ url: 'https://framerusercontent.com/images/cB9wgyzc0EYXTdSFxeCpMyXx7zg.png', width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Comparatif courtiers bourse, brokers et néobanques 2027 | VideoBourse',
-    description: 'Comparez 40+ courtiers, néobanques et brokers CFD en France.',
-    images: ['https://framerusercontent.com/images/cB9wgyzc0EYXTdSFxeCpMyXx7zg.png'],
-  },
-  alternates: {
-    canonical: 'https://videobourse.fr/comparatif/dashboard/courtiers',
-  },
-};
+export const metadata: Metadata = groupMetadata(TRADE_PAGE);
 
-export default function CourtiersPage() {
-  return (
-    <PageContainer scrollable>
-      <div className="flex flex-1 flex-col space-y-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Comparatif des courtiers, banques et plateformes crypto</h1>
-          <p className="vbs-lead">Frais, fiabilité, outils, envergure et support : une cinquantaine d&apos;intermédiaires comparés et notés par VideoBourse. Certains liens sont des liens partenaires.</p>
-        </div>
-        <div className="flex flex-col gap-6 lg:flex-row w-full overflow-x-clip">
-          <BrokerFilters />
-          <BrokerGrid />
-        </div>
-      </div>
-    </PageContainer>
-  );
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { category, ...rest } = await searchParams;
+  const target = typeof category === 'string' ? OLD_CATEGORY[category] : undefined;
+  if (target) {
+    // Les liens partagés gardent leurs autres filtres
+    const qs = new URLSearchParams(Object.entries(rest).filter((e): e is [string, string] => typeof e[1] === 'string')).toString();
+    permanentRedirect(`https://videobourse.fr/comparatif${target}${qs ? `?${qs}` : ''}`);
+  }
+  return <CourtiersPage page={TRADE_PAGE} showAll={category === 'all'} />;
 }

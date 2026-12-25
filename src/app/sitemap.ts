@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { supabaseAdmin as supabase } from '@/lib/supabase';
 import { AVIS_PAGES } from '@/lib/broker-page';
+import { GROUP_PAGES } from '@/lib/broker-groups-content';
 
 const BASE = 'https://videobourse.fr/comparatif';
 
@@ -9,18 +10,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Pages statiques
   const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE}/waitlist`,
+    ...GROUP_PAGES.map((g) => ({
+      url: `${BASE}${g.path}`,
       lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/dashboard/courtiers`,
-      lastModified: now,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
+      changeFrequency: 'weekly' as const,
+      priority: g.key === 'trade' ? 1.0 : 0.9,
+    })),
     {
       url: `${BASE}/dashboard/comparer`,
       lastModified: now,

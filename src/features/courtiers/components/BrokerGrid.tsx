@@ -6,30 +6,29 @@ import { useSearchParams } from "next/navigation";
 import { useFilterStore } from "@/lib/store";
 import { Broker, computeOverallScore } from "@/lib/brokers";
 import { BrokerCard } from "./BrokerCard";
+import { depositText, ifuText, orderCost, pct, platformText, spread, tableKind, type GroupKey } from "@/lib/broker-groups";
 import { Search, X, Share2, Check, LayoutGrid, LayoutList } from "lucide-react";
 
-export function BrokerGrid() {
+export function BrokerGrid({ group, initialBrokers }: { group: GroupKey; initialBrokers: Broker[] }) {
   const {
-    category, accountType, sortBy, maxDeposit,
+    accountType, sortBy, maxDeposit,
     assetClass, level, fiscality, platform, hasDCA, hasFractions, hasDemo,
-    setCategory, setAccountType, setSortBy, setAssetClass,
+    reset, setAccountType, setSortBy, setAssetClass,
     setLevel, setFiscality, setPlatform, setHasDCA, setHasFractions, setHasDemo,
   } = useFilterStore();
   const [search, setSearch] = useState("");
-  const [allBrokers, setAllBrokers] = useState<Broker[]>([]);
-  const [loading, setLoading] = useState(true);
+  const allBrokers = initialBrokers;
   const [copied, setCopied] = useState(false);
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
-  useEffect(() => { if (!category || category === "all") setViewMode("cards"); }, [category]);
   const searchParams = useSearchParams();
 
   const buildShareUrl = useCallback(() => {
     if (typeof window === "undefined") return "";
     const {
-      category, accountType, sortBy, assetClass, level, fiscality, platform, hasDCA, hasFractions, hasDemo,
+      accountType, sortBy, assetClass, level, fiscality, platform, hasDCA, hasFractions, hasDemo,
     } = useFilterStore.getState();
     const params = new URLSearchParams();
-    if (category    !== "all")   params.set("category",     category);
+    if (group === "all")         params.set("category",     "all");
     if (accountType !== "all")   params.set("accountType",  accountType);
     if (sortBy      !== "score") params.set("sortBy",       sortBy);
     if (assetClass  !== "all")   params.set("assetClass",   assetClass);
@@ -42,8 +41,8 @@ export function BrokerGrid() {
     // Inclure la vue tableau dans l'URL partagée (seulement si activée)
     if (viewMode === "table")    params.set("view",         "table");
     const qs = params.toString();
-    return `${window.location.origin}/comparatif/dashboard/courtiers${qs ? `?${qs}` : ""}`;
-  }, [viewMode]);
+    return `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ""}`;
+  }, [viewMode, group]);
 
   const handleShare = () => {
     const url = buildShareUrl();
@@ -55,7 +54,7 @@ export function BrokerGrid() {
 
   // Restaurer tous les filtres depuis les query params (liens partagés)
   useEffect(() => {
-    const cat = searchParams.get("category");
+    reset(); // les filtres ne suivent pas d'une rubrique à l'autre
     const acc = searchParams.get("accountType");
     const srt = searchParams.get("sortBy");
     const cls = searchParams.get("assetClass");
@@ -66,7 +65,6 @@ export function BrokerGrid() {
     const frx = searchParams.get("hasFractions");
     const dem = searchParams.get("hasDemo");
     const viw = searchParams.get("view");
-    if (cat) setCategory(cat);
     if (acc) setAccountType(acc);
     if (srt) setSortBy(srt);
     if (cls) setAssetClass(cls);
@@ -76,31 +74,8 @@ export function BrokerGrid() {
     if (dca === "1") setHasDCA(true);
     if (frx === "1") setHasFractions(true);
     if (dem === "1") setHasDemo(true);
-    if (viw === "table" && cat && cat !== "all") setViewMode("table");
+    if (viw === "table") setViewMode("table");
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    // Try Supabase API first, fallback to static JSON
-    fetch("/api/brokers")
-      .then((r) => r.json())
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          setAllBrokers(data as Broker[]);
-        } else {
-          // Fallback to static import
-          import("@/data/brokers.json").then((mod) => {
-            setAllBrokers(mod.default as unknown as Broker[]);
-          });
-        }
-        setLoading(false);
-      })
-      .catch(() => {
-        import("@/data/brokers.json").then((mod) => {
-          setAllBrokers(mod.default as unknown as Broker[]);
-          setLoading(false);
-        });
-      });
   }, []);
 
   // Utiliser le score Supabase s'il est défini (même à 0), sinon calculer
@@ -119,11 +94,6 @@ export function BrokerGrid() {
 
   const filtered = useMemo(() => {
     let list = [...enrichedBrokers];
-    if (category && category !== "all") list = list.filter((b) => {
-      // Check primary category OR multi-category array
-      const cats: string[] = (b as any).categories || [];
-      return b.category === category || cats.includes(category);
-    });
     if (accountType && accountType !== "all") {
       if (accountType === "cfd") {
         // CFD FOREX = filtre par catégorie, pas par enveloppe comptable
@@ -179,11 +149,7 @@ export function BrokerGrid() {
       });
     }
     return list;
-  }, [category, accountType, sortBy, maxDeposit, search, allBrokers, assetClass, level, fiscality, platform, hasDCA, hasFractions, hasDemo]);
-
-  if (loading) {
-    return <div className="flex-1 flex items-center justify-center h-32 text-muted-foreground text-sm">Chargement des courtiers...</div>;
-  }
+  }, [accountType, sortBy, maxDeposit, search, enrichedBrokers, assetClass, level, fiscality, platform, hasDCA, hasFractions, hasDemo]);
 
   return (
     <div className="flex-1 min-w-0 overflow-hidden space-y-5">
@@ -193,7 +159,8 @@ export function BrokerGrid() {
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
           <input
             type="text"
-            placeholder="Rechercher un courtier ou banque..."
+            placeholder="Rechercher dans cette liste..."
+            aria-label="Rechercher dans cette liste"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full rounded-lg border border-border bg-background py-2.5 pl-9 pr-9 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
@@ -220,8 +187,8 @@ export function BrokerGrid() {
       </div>
       {/* Compteur résultats + toggle vue pleine largeur */}
       <div className="flex flex-col gap-2">
-        <p className="text-xs text-muted-foreground">{filtered.length} résultat{filtered.length !== 1 ? "s" : ""}</p>
-        {(!category || category === "all") ? null : <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+        <p className="text-xs text-muted-foreground">{filtered.length} {group === "crypto" ? "plateforme" : ["neobanque", "bank"].includes(group) ? "établissement" : group === "insurance" ? "contrat" : group === "all" ? "acteur" : "courtier"}{filtered.length !== 1 ? "s" : ""} comparé{filtered.length !== 1 ? "s" : ""}</p>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
           <button
             onClick={() => setViewMode("cards")}
             style={{
@@ -237,13 +204,11 @@ export function BrokerGrid() {
             <span>Vue cartes</span>
           </button>
           <button
-            onClick={() => { if (!category || category === "all") return; setViewMode("table"); }}
-            title={(!category || category === "all") ? "Sélectionnez une catégorie pour activer le tableau comparatif" : "Tableau comparatif"}
+            onClick={() => setViewMode("table")}
             style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
               padding: "10px 16px", borderRadius: 10,
-              cursor: (!category || category === "all") ? "not-allowed" : "pointer",
-              opacity: (!category || category === "all") ? 0.45 : 1,
+              cursor: "pointer",
               border: `2px solid ${viewMode === "table" ? "var(--accent)" : "var(--border)"}`,
               backgroundColor: viewMode === "table" ? "var(--accent)" : "var(--surface)",
               color: viewMode === "table" ? "#fff" : "var(--text-muted)",
@@ -253,7 +218,7 @@ export function BrokerGrid() {
             <LayoutList size={15} />
             <span>Tableau comparatif</span>
           </button>
-        </div>}
+        </div>
       </div>
 
       {filtered.length === 0 ? (
@@ -261,8 +226,8 @@ export function BrokerGrid() {
           <p className="font-semibold text-sm">Aucun résultat</p>
           <p className="text-xs text-muted-foreground mt-1">Modifiez les filtres pour afficher des courtiers</p>
         </div>
-      ) : viewMode === "table" && category && category !== "all" ? (
-        <BrokerTableView brokers={filtered} category={category} />
+      ) : viewMode === "table" ? (
+        <BrokerTableView brokers={filtered} category={tableKind(group)} />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filtered.map((broker, i) => (
@@ -279,11 +244,14 @@ type TableCol = { key: string; label: string; getValue: (b: Broker) => string; }
 
 const TABLE_COLS: Record<string, TableCol[]> = {
   broker: [
-    { key:"fr",      label:"Frais France",    getValue:(b) => { const t=(b.fees as any)?.FR?.[0]; if(!t) return"—"; return t.amount===0?"Gratuit":t.type==="flat"?`${t.amount}€`:`${t.amount}%`; }},
-    { key:"us",      label:"Frais USA",       getValue:(b) => { const t=(b.fees as any)?.US?.[0]; if(!t) return"—"; return t.amount===0?"Gratuit":t.type==="flat"?`${t.amount}€`:`${t.amount}%`; }},
-    { key:"eu",      label:"Frais Europe",    getValue:(b) => { const t=(b.fees as any)?.EU?.[0]; if(!t) return"—"; return t.amount===0?"Gratuit":t.type==="flat"?`${t.amount}€`:`${t.amount}%`; }},
-    { key:"custody", label:"Droits garde",    getValue:(b) => { if(b.custody_fee===0) return"Gratuit"; const u=(b as any).custody_fee_details==="%"?"%/an":"€/an"; return`${b.custody_fee}${u}`; } },
-    { key:"fx",      label:"Frais change",    getValue:(b) => b.currency_fee?`${b.currency_fee}%`:"—" },
+    { key:"fr",      label:"1 000 € Paris",   getValue:(b) => orderCost(b, "FR", 1000)?.text ?? "—" },
+    { key:"us",      label:"1 000 € US",      getValue:(b) => orderCost(b, "US", 1000)?.text ?? "—" },
+    { key:"fx",      label:"Change",          getValue:(b) => (b.fees as any)?.FR ? pct(b.currency_fee) : "—" },
+    { key:"pea",     label:"PEA",             getValue:(b) => b.accounts?.includes("PEA") ? "Oui" : "Non" },
+    { key:"ifu",     label:"IFU",             getValue:ifuText },
+    { key:"deriv",   label:"Options / futures", getValue:(b) => { const a: string[] = (b as any).asset_classes || []; const r = [a.includes("options") && "Options", a.includes("futures") && "Futures"].filter(Boolean); return r.length ? r.join(", ") : "Non"; } },
+    { key:"plat",    label:"Plateformes",     getValue:platformText },
+    { key:"depot",   label:"Dépôt min.",      getValue:depositText },
   ],
   neobanque: [
     { key:"abo",     label:"Abonnement",      getValue:(b) => { const f=b.fees as any; if(f?.standard?.montant===0) return"Gratuit"; if(f?.standard?.montant!=null) return`${f.standard.montant}€/mois`; return"—"; }},
@@ -300,11 +268,13 @@ const TABLE_COLS: Record<string, TableCol[]> = {
     { key:"cloture",  label:"Clôture",       getValue:(b) => (b as any).account_closing_fee?`${(b as any).account_closing_fee}€`:"Gratuit" },
   ],
   cfd: [
-    { key:"spread",   label:"Spread",        getValue:(b) => { const f=b.fees as any; if(f?.spread_forex?.montant!=null) return`${f.spread_forex.montant} pip`; if(f?.spread_indices?.montant!=null) return`${f.spread_indices.montant} pt`; return"—"; }},
-    { key:"overnight",label:"Overnight",     getValue:(b) => { const f=b.fees as any; if(f?.overnight?.montant!=null) return`${f.overnight.montant}%`; return"—"; }},
-    { key:"fx",       label:"Frais change",  getValue:(b) => b.currency_fee?`${b.currency_fee}%`:"—" },
-    { key:"retrait",  label:"Retrait",       getValue:(b) => b.withdrawal_fee===0?"Gratuit":b.withdrawal_fee?`${b.withdrawal_fee}€`:"—" },
-    { key:"inact",    label:"Inactivité",    getValue:(b) => b.inactivity_fee===0?"Aucun":`${b.inactivity_fee}€/mois` },
+    { key:"spread",   label:"EUR/USD",       getValue:(b) => spread(b, "spread_forex") },
+    { key:"indices",  label:"Indices",       getValue:(b) => spread(b, "spread_indices") },
+    { key:"com",      label:"Commission",    getValue:(b) => { const f = b.fees as any; const c = f?.commission_razor?.montant ?? f?.commission_forex?.montant ?? f?.commission_raw?.montant; return c ? `${String(c).replace(".", ",")} $/lot` : "Aucune"; } },
+    { key:"overnight",label:"Frais de nuit", getValue:(b) => { const v = (b.fees as any)?.overnight?.montant; return v != null ? `${String(v).replace(".", ",")} %` : "—"; } },
+    { key:"plat",     label:"Plateformes",   getValue:platformText },
+    { key:"inact",    label:"Inactivité",    getValue:(b) => b.inactivity_fee ? `Oui, dès ${b.inactivity_fee} €` : "Aucun" },
+    { key:"depot",    label:"Dépôt min.",    getValue:depositText },
   ],
   crypto: [
     { key:"spread",   label:"Maker/Taker",   getValue:(b) => { const f=b.fees as any; if(f?.maker?.montant!=null&&f?.taker?.montant!=null) return`${f.maker.montant}%/${f.taker.montant}%`; if(f?.trading_spot?.montant!=null) return`${f.trading_spot.montant}%`; if(f?.crypto_spread?.montant!=null) return`~${f.crypto_spread.montant}%`; return"—"; }},
@@ -342,7 +312,8 @@ function BrokerTableView({ brokers, category }: { brokers: Broker[]; category: s
       if (!col) { av = computeOverallScore(a); zv = computeOverallScore(z); }
       else {
         const parseVal = (s: string) => {
-          if (s === "Gratuit" || s === "Aucun") return 0;
+          if (s === "Gratuit" || s === "Aucun" || s === "Aucune") return 0;
+          if (s === "Oui") return 1;
           if (s === "—") return sortAsc ? Infinity : -Infinity;
           const n = parseFloat(s.replace(",", ".").replace(/[^\d.]/g, ""));
           return isNaN(n) ? 0 : n;
@@ -353,9 +324,9 @@ function BrokerTableView({ brokers, category }: { brokers: Broker[]; category: s
     return sortAsc ? av - zv : zv - av;
   });
 
-  const SortIcon = ({ key }: { key: string }) => (
-    <span style={{ marginLeft: 4, opacity: sortCol === key ? 1 : 0.3, fontSize: 10 }}>
-      {sortCol === key ? (sortAsc ? "▲" : "▼") : "▼"}
+  const SortIcon = ({ col }: { col: string }) => (
+    <span style={{ marginLeft: 4, opacity: sortCol === col ? 1 : 0.3, fontSize: 10 }}>
+      {sortCol === col ? (sortAsc ? "▲" : "▼") : "▼"}
     </span>
   );
 
@@ -368,15 +339,16 @@ function BrokerTableView({ brokers, category }: { brokers: Broker[]; category: s
             {/* Score en 1ère position */}
             <th onClick={() => handleSort("score")}
               style={{ padding:"10px 10px", textAlign:"right", fontSize:11, fontWeight:700, color: sortCol === "score" ? "var(--accent)" : "var(--text-faint)", textTransform:"uppercase", letterSpacing:"0.05em", cursor:"pointer", userSelect:"none", whiteSpace:"nowrap" }}>
-              Score<SortIcon key="score" />
+              Score<SortIcon col="score" />
             </th>
             <th style={{ padding:"10px 14px", textAlign:"left", fontSize:11, fontWeight:700, color:"var(--text-faint)", textTransform:"uppercase", letterSpacing:"0.05em", whiteSpace:"nowrap" }}>Intermédiaire</th>
             {cols.map(col => (
               <th key={col.key} onClick={() => handleSort(col.key)}
                 style={{ padding:"10px 10px", textAlign:"right", fontSize:11, fontWeight:700, color: sortCol === col.key ? "var(--accent)" : "var(--text-faint)", textTransform:"uppercase", letterSpacing:"0.05em", whiteSpace:"nowrap", cursor:"pointer", userSelect:"none" }}>
-                {col.label}<SortIcon key={col.key} />
+                {col.label}<SortIcon col={col.key} />
               </th>
             ))}
+            <th style={{ width:90 }} aria-label="Ouvrir un compte" />
           </tr>
         </thead>
         <tbody>
@@ -411,9 +383,12 @@ function BrokerTableView({ brokers, category }: { brokers: Broker[]; category: s
               </td>
               {cols.map(col => {
                 const val = col.getValue(broker);
-                const ok = val==="Gratuit"||val==="Aucun";
+                const ok = val==="Gratuit"||val==="Aucun"||val==="Aucune"||val==="0 €"||val==="Oui";
                 return <td key={col.key} style={{ padding:"10px 10px", textAlign:"right", fontSize:12, fontWeight: ok?600:500, color: ok?"var(--positive,#22c55e)":val==="—"?"var(--text-faint)":"var(--text-muted)", whiteSpace:"nowrap" }}>{val}</td>;
               })}
+              <td style={{ padding:"8px 10px", textAlign:"right" }}>
+                <a href={`/comparatif/go/${broker.slug}?src=tableau`} target="_blank" rel="noopener sponsored" className="btn-primary btn-cta" style={{ padding:"5px 12px", fontSize:12 }}>Ouvrir</a>
+              </td>
             </tr>
           ))}
         </tbody>

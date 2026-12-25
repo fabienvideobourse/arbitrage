@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Broker, estimateAnnualFees, computeOverallScore, scoreColor } from "@/lib/brokers";
 import { Star, ArrowUpRight, Check, Minus, TrendingUp } from "lucide-react";
 import { useState } from "react";
+import { depositText, orderCost, pct, spread } from "@/lib/broker-groups";
 
 type Props = {
   broker: Broker;
@@ -283,8 +284,24 @@ export function BrokerCard({
         )}
       </div>
 
+      {/* Chiffres clés */}
+      {(() => {
+        const paris = orderCost(broker, "FR", 1000);
+        const us = orderCost(broker, "US", 1000);
+        const facts = paris
+          ? [["1 000 € à Paris", paris.text], ["1 000 € aux US", us?.text ?? "—"], ["Frais de change", pct(broker.currency_fee)]]
+          : (broker.fees as any)?.spread_forex
+          ? [["Spread EUR/USD", spread(broker, "spread_forex")], ["Spread indices", spread(broker, "spread_indices")], ["Dépôt minimum", depositText(broker)]]
+          : null;
+        return facts && (
+          <dl className="vbs-facts">
+            {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        );
+      })()}
+
       {/* Scores */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div className="vbs-scores">
         {[
           { label: "Frais",     value: broker.score_fees },
           { label: "Fiabilité", value: broker.score_reliability },
@@ -341,23 +358,25 @@ export function BrokerCard({
       {/* Footer */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: 12, borderTop: "1px solid var(--border)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+          {broker.trustpilot_count > 0 && <>
           <Star size={11} fill="var(--warning)" color="var(--warning)" />
           <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)" }}>{broker.trustpilot_score}</span>
           <span style={{ fontSize: 11, color: "var(--text-faint)" }}>({broker.trustpilot_count.toLocaleString("fr-FR")} avis)</span>
           {broker.trustpilot_count < 200 && (
             <span title="Peu d'avis — score à relativiser" style={{ fontSize: 10, color: "var(--warning)", cursor: "help" }}>⚠</span>
           )}
+          </>}
         </div>
         <div style={{ display: "flex", gap: 6 }}>
           <a href={brokerPageUrl(broker.slug)} className="btn-secondary" style={{ padding: "5px 12px", fontSize: 12 }}>
             Détails
           </a>
           {(broker as any).demo_url && (
-            <a href={`/comparatif/go/${broker.slug}/demo?src=demo-card`} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ padding: "5px 12px", fontSize: 12 }}>
+            <a href={`/comparatif/go/${broker.slug}/demo?src=demo-card`} target="_blank" rel="noopener sponsored" className="btn-secondary" style={{ padding: "5px 12px", fontSize: 12 }}>
               Démo
             </a>
           )}
-          <a href={`/comparatif/go/${broker.slug}`} target="_blank" rel="noopener noreferrer" className="btn-primary btn-cta" style={{ padding: "5px 12px", fontSize: 12 }}>
+          <a href={`/comparatif/go/${broker.slug}?src=carte`} target="_blank" rel="noopener sponsored" className="btn-primary btn-cta" style={{ padding: "5px 12px", fontSize: 12 }}>
             Ouvrir
             <ArrowUpRight size={10} />
           </a>

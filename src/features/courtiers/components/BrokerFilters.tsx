@@ -2,17 +2,8 @@
 
 import { useState } from "react";
 import { useFilterStore } from "@/lib/store";
+import type { GroupKey } from "@/lib/broker-groups";
 import { SlidersHorizontal, ChevronDown, ChevronUp, X } from "lucide-react";
-
-const CATEGORIES = [
-  { value: "all",       label: "Tous les acteurs" },
-  { value: "broker",    label: "Courtiers bourse" },
-  { value: "neobanque", label: "Néobanques"        },
-  { value: "bank",      label: "Banques"           },
-  { value: "cfd",       label: "CFD FOREX"         },
-  { value: "crypto",    label: "Crypto"            },
-  { value: "insurance", label: "Assurances-vie"    },
-];
 
 const ACCOUNTS = [
   { value: "all",             label: "Toutes"            },
@@ -23,6 +14,15 @@ const ACCOUNTS = [
   { value: "FUTURES OPTIONS", label: "Futures Options"   },
   { value: "cfd",             label: "CFD FOREX"         },
 ];
+
+// Enveloppes proposées selon la rubrique ouverte
+function accountsFor(group: GroupKey) {
+  if (group === "crypto" || group === "pea") return [];
+  if (group === "trade" || group === "cto" || group === "cfd" || group === "derives") {
+    return ACCOUNTS.filter((a) => a.value !== "AV" && a.value !== "PER");
+  }
+  return ACCOUNTS;
+}
 
 const SORTS = [
   { value: "score",      label: "Meilleur score"  },
@@ -101,18 +101,19 @@ function Toggle({ checked, label, onChange }: { checked: boolean; label: string;
   );
 }
 
-function MobileFilterDrawer() {
+function MobileFilterDrawer({ group }: { group: GroupKey }) {
+  const accounts = accountsFor(group);
   const [open, setOpen] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const {
-    category, setCategory, accountType, setAccountType, sortBy, setSortBy,
+    accountType, setAccountType, sortBy, setSortBy,
     maxDeposit, setMaxDeposit, assetClass, setAssetClass, level, setLevel,
     fiscality, setFiscality, platform, setPlatform, hasDCA, setHasDCA,
     hasFractions, setHasFractions, hasDemo, setHasDemo, reset,
   } = useFilterStore();
 
   const activeCount = [
-    category !== "all", accountType !== "all", sortBy !== "score", maxDeposit < 10000,
+    accountType !== "all", sortBy !== "score", maxDeposit < 10000,
     assetClass !== "all", level !== "all", fiscality !== "all", platform !== "all",
     hasDCA, hasFractions, hasDemo,
   ].filter(Boolean).length;
@@ -175,16 +176,10 @@ function MobileFilterDrawer() {
 
         <div style={{ flex: 1, overflowY: "auto", padding: "16px 20px", display: "flex", flexDirection: "column", gap: 20 }}>
           <div>
-            <SectionTitle label="Catégorie" />
+            {accounts.length > 0 && <><SectionTitle label="Enveloppe" />
             <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              {CATEGORIES.map((c) => <FilterBtn key={c.value} active={category === c.value} label={c.label} onClick={() => setCategory(c.value)} />)}
-            </div>
-          </div>
-          <div>
-            <SectionTitle label="Enveloppe" />
-            <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              {ACCOUNTS.map((a) => <FilterBtn key={a.value} active={accountType === a.value} label={a.label} onClick={() => setAccountType(a.value)} />)}
-            </div>
+              {accounts.map((a) => <FilterBtn key={a.value} active={accountType === a.value} label={a.label} onClick={() => setAccountType(a.value)} />)}
+            </div></>}
             <div style={{ marginTop: 8 }}>
               <Toggle checked={hasDemo} label="Compte démo disponible" onChange={setHasDemo} />
             </div>
@@ -234,9 +229,10 @@ function MobileFilterDrawer() {
   );
 }
 
-export function BrokerFilters() {
+export function BrokerFilters({ group }: { group: GroupKey }) {
+  const accounts = accountsFor(group);
   const {
-    category, setCategory, accountType, setAccountType, sortBy, setSortBy,
+    accountType, setAccountType, sortBy, setSortBy,
     maxDeposit, setMaxDeposit, assetClass, setAssetClass, level, setLevel,
     fiscality, setFiscality, platform, setPlatform, hasDCA, setHasDCA,
     hasFractions, setHasFractions, hasDemo, setHasDemo, reset,
@@ -247,7 +243,7 @@ export function BrokerFilters() {
 
   return (
     <>
-    <MobileFilterDrawer />
+    <MobileFilterDrawer group={group} />
     <aside className="hidden lg:flex w-60 shrink-0 flex-col gap-5 sticky top-[66px] self-start max-h-[calc(100dvh-82px)] overflow-y-auto pr-1">
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -257,16 +253,10 @@ export function BrokerFilters() {
         <button onClick={reset} style={{ fontSize: 11, color: "var(--text-faint)", cursor: "pointer", background: "none", border: "none", padding: 0 }}>Réinit.</button>
       </div>
       <div>
-        <SectionTitle label="Catégorie" />
+        {accounts.length > 0 && <><SectionTitle label="Enveloppe" />
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          {CATEGORIES.map((c) => <FilterBtn key={c.value} active={category === c.value} label={c.label} onClick={() => setCategory(c.value)} />)}
-        </div>
-      </div>
-      <div>
-        <SectionTitle label="Enveloppe" />
-        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          {ACCOUNTS.map((a) => <FilterBtn key={a.value} active={accountType === a.value} label={a.label} onClick={() => setAccountType(a.value)} />)}
-        </div>
+          {accounts.map((a) => <FilterBtn key={a.value} active={accountType === a.value} label={a.label} onClick={() => setAccountType(a.value)} />)}
+        </div></>}
         <div style={{ marginTop: 8 }}>
           <Toggle checked={hasDemo} label="Compte démo disponible" onChange={setHasDemo} />
         </div>
