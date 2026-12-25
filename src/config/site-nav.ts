@@ -31,7 +31,7 @@ export const siteNav: SiteNavItem[] = [
     { label: 'Formations partenaires', href: `${S}/formations-partenaires/` },
     { label: 'Comptes Démos Trading', href: `${S}/brokers-et-courtiers/compte-demo/` },
   ]},
-  { label: 'Comparatif (bêta)', href: '/comparatif/dashboard/courtiers' },
+  { label: 'Comparatif', href: '/comparatif/dashboard/courtiers' },
   { label: 'Outils', href: `${S}/cours-de-bourse-direct/`, items: [
     { label: 'Plateformes', href: `${S}/plateformes-de-trading/`, items: [
       { label: 'ProRealTime', href: `${S}/plateformes-de-trading/prorealtime/` },

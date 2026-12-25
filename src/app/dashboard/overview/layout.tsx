@@ -25,7 +25,6 @@ export default async function OverViewLayout({ sales, pie_stats, bar_stats, area
       <div className='flex flex-1 flex-col space-y-2'>
         <div className='flex items-center gap-3'>
           <h1 className='text-2xl font-bold tracking-tight'>Vue d&apos;ensemble du comparatif</h1>
-          <span className='rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'>Bêta</span>
         </div>
 
         {/* 3 cartes — ETF supprimée temporairement */}
