@@ -72,7 +72,5 @@ export const siteNav: SiteNavItem[] = [
 
 export const BANNER = {
   href: 'https://www.prorealtime.com/fr/partner_redirect.phtml?from=videobourse-header',
-  src: `${S}/wp-content/uploads/2026/12/banniere-prorealtime-plateforme-trading-analyse-scaled.webp`,
-  mobileSrc: `${S}/wp-content/uploads/2026/12/banniere-prorealtime-mobile.webp`,
-  alt: "ProRealTime, plateforme de trading et d'analyse technique notée 4,8/5 : testez ProRealTime Web et Mobile gratuitement",
+  logo: `${S}/wp-content/uploads/2026/12/logo-prorealtime-plateforme-trading.png`,
 };

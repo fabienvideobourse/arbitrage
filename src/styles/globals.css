@@ -524,8 +524,32 @@ body { background: #eaeaea; }
 .vbs-mobile details[open] summary::after { content: '–'; }
 .vbs-mobile details a { padding-left: 36px; font-size: 14px; }
 
-.vbs-banner a, .vbs-banner img { display: block; width: 100%; }
-.vbs-banner img { height: auto; }
+.vbs-banner a {
+  display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 20px;
+  background: linear-gradient(90deg, #03101f, #0b2f55 50%, #03101f); color: #fff; text-decoration: none;
+}
+/* logo : bougies d'origine, nom repassé en blanc sur fond sombre */
+.vbs-prt-logo { position: relative; flex: 0 0 auto; }
+.vbs-prt-logo img { display: block; width: 157px; max-width: none; height: auto; }
+.vbs-prt-logo img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 18%); filter: brightness(0) invert(1); }
+.vbs-prt-txt { flex: 1; min-width: 0; font-size: 15px; line-height: 20px; }
+.vbs-prt-main { display: block; }
+.vbs-prt-main b { color: #6fd8ff; font-weight: 600; }
+.vbs-prt-txt small { display: block; font-size: 11.5px; line-height: 16px; color: #c5d3e2; }
+.vbs-prt-note { flex: 0 0 auto; text-align: center; font-size: 13px; line-height: 20px; }
+.vbs-prt-note b { font-size: 19px; color: #6fd8ff; }
+.vbs-prt-note small { display: block; font-size: 11px; line-height: 14px; }
+.vbs-prt-btn { flex: 0 0 auto; padding: 8px 18px; border-radius: 6px; background: #4fd5ff; color: #04223d; font-size: 14px; line-height: 20px; font-weight: 700; }
+.vbs-banner a:hover .vbs-prt-btn { background: #8be4ff; }
+@media (max-width: 1000px) { .vbs-prt-note { display: none; } }
+@media (max-width: 760px) {
+  .vbs-banner a { flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 8px 15px; }
+  .vbs-prt-txt { order: 3; flex: 1 0 100%; }
+  .vbs-prt-main { display: none; }
+  .vbs-prt-txt small { font-size: 11px; line-height: 14px; }
+  .vbs-prt-logo img { width: 140px; }
+  .vbs-prt-btn { padding: 6px 14px; }
+}
 
 .vbs-main { background: #fff; min-height: 60vh; padding-bottom: 32px; }
 .vbs-main h1, .vbs-main h2, .vbs-main h3 { color: #0b2545; }

@@ -85,11 +85,20 @@ export function SiteHeader() {
       </header>
       <div className='vbs-in vbs-banner'>
         <a href={BANNER.href} target='_blank' rel='noopener sponsored'>
-          <picture>
-            <source media='(max-width: 640px)' srcSet={BANNER.mobileSrc} />
+          <span className='vbs-prt-logo'>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={BANNER.src} alt={BANNER.alt} width={2560} height={272} fetchPriority='high' />
-          </picture>
+            <img src={BANNER.logo} alt='ProRealTime' width={489} height={106} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={BANNER.logo} alt='' aria-hidden width={489} height={106} />
+          </span>
+          <span className='vbs-prt-txt'>
+            <span className='vbs-prt-main'>
+              Outils de trading et d&apos;analyse <b>pour tous les traders</b> : testez ProRealTime Web et Mobile gratuitement
+            </span>
+            <small>Le trading sur instruments à effet de levier peut vous exposer à des risques de pertes supérieures aux dépôts.</small>
+          </span>
+          <span className='vbs-prt-note'><b>4,8</b>/5<small>plus de 1 000 avis</small></span>
+          <span className='vbs-prt-btn'>Découvrir →</span>
         </a>
       </div>
     </div>
