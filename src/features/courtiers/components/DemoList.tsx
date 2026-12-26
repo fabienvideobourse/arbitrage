@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { DemoAccount, DemoTag } from '@/lib/demo-accounts';
 
-type Row = DemoAccount & { logoUrl: string | null; page: string | null; link: string };
+type Row = Omit<DemoAccount, 'page'> & { logoUrl: string | null; page: string | null; link: string };
 
 const FILTERS: { key: DemoTag; label: string }[] = [
   { key: 'illimite', label: 'Sans date de fin' },
@@ -50,7 +50,7 @@ export function DemoList({ rows }: { rows: Row[] }) {
                   ? <i className='vbs-prt-symbol' style={{ backgroundImage: `url(${r.logoUrl})` }} aria-hidden />
                   // eslint-disable-next-line @next/next/no-img-element
                   : r.logoUrl && <img src={r.logoUrl} alt='' width={34} height={34} loading='lazy' />}
-                <span>{r.page ? r.name : r.href ? <DemoLink d={r} className='vbs-demo-name'>{r.name}</DemoLink> : r.name}{r.page && <a href={r.page}>Lire l&apos;avis</a>}</span>
+                <span><DemoLink d={r} className='vbs-demo-name'>{r.name}</DemoLink>{r.page && <a href={r.page}>{r.pageLabel ?? "Lire l'avis"}</a>}</span>
               </th>
               <td data-l='Durée'><span><b>{r.duration}</b>{r.durationNote && <small>{r.durationNote}</small>}</span></td>
               <td data-l='Capital virtuel'><b>{r.capital}</b></td>

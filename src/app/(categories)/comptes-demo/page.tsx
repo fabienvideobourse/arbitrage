@@ -27,7 +27,7 @@ export default async function Page() {
     return {
       ...d,
       logoUrl: d.logo ?? ((b as any)?.logo_url as string | undefined) ?? null,
-      page: b ? brokerPageUrl(d.slug) : null,
+      page: d.page ?? (b ? brokerPageUrl(d.slug) : null),
       link: d.href ?? `/comparatif/go/${d.slug}/demo?src=demo-page`,
     };
   });
@@ -61,7 +61,8 @@ export default async function Page() {
             return (
               <div key={p.slug}>
                 <span>{p.profile}</span>
-                {r.page ? <a className='vbs-pick-name' href={r.page}>{r.name}</a> : <DemoLink d={r} className='vbs-pick-name'>{r.name}</DemoLink>}
+                <DemoLink d={r} className='vbs-pick-name'>{r.name}</DemoLink>
+                {r.page && <a className='vbs-pick-avis' href={r.page}>{r.pageLabel ?? "Lire l'avis"}</a>}
                 <p>{p.why}</p>
                 <small>{r.duration === 'Illimitée' ? 'Durée illimitée' : r.duration}, {r.capital} fictifs</small>
                 <DemoLink d={r} className='vbs-pick-cta'>{r.cta ?? 'Ouvrir une démo'}</DemoLink>

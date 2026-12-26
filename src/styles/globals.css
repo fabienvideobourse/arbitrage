@@ -580,6 +580,7 @@ body { background: #eaeaea; }
 .vbs-picks > div { display: flex; flex-direction: column; padding: 14px 16px; background: #f2f6fb; border-radius: 10px; }
 .vbs-picks span { font-size: 13px; line-height: 18px; color: #566779; }
 .vbs-pick-name { font-size: 17px; line-height: 24px; font-weight: 700; color: #0b2545; text-decoration: none; }
+.vbs-pick-avis { align-self: flex-start; font-size: 13px; line-height: 20px; color: #1b4f8f; text-decoration: underline; }
 .vbs-pick-name:hover { text-decoration: underline; }
 .vbs-picks p { margin: 4px 0; font-size: 13.5px; line-height: 19px; color: #2b3a4a; }
 .vbs-picks small { font-size: 12.5px; line-height: 18px; color: #2b3a4a; font-weight: 600; margin-bottom: 10px; }
@@ -647,7 +648,7 @@ body { background: #eaeaea; }
 .vbs-prt-symbol { float: left; width: 27px; height: 33px; margin: 0 15px 0 4px; background: no-repeat left center / auto 100%; }
 .vbs-demo tbody th span { display: block; overflow: hidden; }
 .vbs-demo tbody th a { display: block; font-size: 13px; font-weight: 400; color: #1b4f8f; text-decoration: underline; }
-a.vbs-demo-name, .vbs-demo tbody th a.vbs-demo-name { font-size: 16px; font-weight: 700; color: #0b2545; text-decoration: none; }
+.vbs-demo tbody th a.vbs-demo-name { font-size: 16px; font-weight: 700; color: #0b2545; text-decoration: none; }
 .vbs-demo tbody th a.vbs-demo-name:hover { text-decoration: underline; }
 .vbs-demo b { color: #0b2545; }
 .vbs-demo td:nth-child(3) { white-space: nowrap; }
