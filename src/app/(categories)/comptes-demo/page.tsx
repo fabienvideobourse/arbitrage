@@ -25,7 +25,7 @@ export default async function Page() {
     const b = brokers.find((x) => x.slug === d.slug);
     return {
       ...d,
-      logoUrl: d.logo ?? b?.logo_url ?? null,
+      logoUrl: d.logo ?? ((b as any)?.logo_url as string | undefined) ?? null,
       page: b ? brokerPageUrl(d.slug) : null,
       link: d.href ?? `/comparatif/go/${d.slug}/demo?src=demo-page`,
     };
