@@ -1,39 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin as supabase } from '@/lib/supabase';
 
+// Formulaire Brevo « Offres comparatif » (liste 41). Adresse publique : pas de clé API,
+// donc pas concerné par le blocage des IP non autorisées (celles de Vercel changent).
+const BREVO_FORM_URL =
+  'https://627da4ce.sibforms.com/serve/MUIFAGKOL3fJNzJBGaoe9KKsNLfKUu2UjM_N89OTUEZ3ZbShVM7hNuZaFulYv4ihvF-ENSO-e6hUaXM7nvuNZjNkxswlYrUQU_DjiH1-TAOYYVeRaPl9wiTLTk6LGTHWkhU0X_EpR9k6EO7I6_43bS79LiSyckSxBw9GOvikT2FTSz-uZpDKBT9Wrzxsg5XuAgml_tLjVo3KntGV';
+
 async function pushToBrevo(email: string): Promise<void> {
-  const apiKey = process.env.BREVO_API_KEY;
-  const listId = process.env.BREVO_LIST_ID;
-
-  console.log('[Brevo] apiKey present:', !!apiKey);
-  console.log('[Brevo] listId:', listId);
-
-  if (!apiKey || !listId) {
-    console.warn('[Brevo] Variables manquantes — skip');
-    return;
-  }
-
-  const payload = {
-    email,
-    listIds: [parseInt(listId, 10)],
-    updateEnabled: true,
-  };
-
-  const res = await fetch('https://api.brevo.com/v3/contacts', {
+  const res = await fetch(`${BREVO_FORM_URL}?isAjax=1`, {
     method: 'POST',
-    headers: {
-      'accept':       'application/json',
-      'content-type': 'application/json',
-      'api-key':      apiKey,
-    },
-    body: JSON.stringify(payload),
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    // email_address_check est le champ piège anti-robots : il doit rester vide
+    body: new URLSearchParams({ EMAIL: email, email_address_check: '', locale: 'fr', html_type: 'simple' }),
+    signal: AbortSignal.timeout(8000),
   });
-
-  const text = await res.text();
-  console.log('[Brevo] Response status:', res.status);
-
-  if (!res.ok) {
-    console.error('[Brevo] Erreur:', res.status, text);
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data?.success) {
+    console.error('[Brevo] Inscription refusée:', res.status, data?.message ?? 'réponse illisible');
+  } else {
+    console.log('[Brevo] Inscription transmise');
   }
 }
 
