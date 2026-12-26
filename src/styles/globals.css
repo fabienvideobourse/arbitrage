@@ -638,7 +638,8 @@ body { background: #eaeaea; }
 .vbs-demo tbody th, .vbs-demo td { padding: 14px 12px; text-align: left; vertical-align: middle; }
 .vbs-demo tbody th { font-size: 16px; font-weight: 700; color: #0b2545; }
 .vbs-demo tbody th img { float: left; width: 34px; height: 34px; margin-right: 12px; border-radius: 7px; object-fit: contain; }
-.vbs-demo tbody th img.is-wide { object-fit: cover; object-position: left; background: #03162c; }
+/* symbole = 88 px sur les 489 du logo (hauteur 106) */
+.vbs-prt-symbol { float: left; width: 27px; height: 33px; margin: 0 15px 0 4px; background: no-repeat left center / auto 100%; }
 .vbs-demo tbody th span { display: block; overflow: hidden; }
 .vbs-demo tbody th a { display: block; font-size: 13px; font-weight: 400; color: #1b4f8f; text-decoration: underline; }
 .vbs-demo b { color: #0b2545; }
@@ -658,3 +659,8 @@ body { background: #eaeaea; }
   .vbs-demo-cta { display: block; margin-top: 6px; padding: 12px; }
   .vbs-demo-filters span { margin-left: 0; width: 100%; }
 }
+
+/* Passage fluide entre le site, le comparatif et le forum */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+.vbs-nav { view-transition-name: vb-menu; }
