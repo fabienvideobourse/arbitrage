@@ -77,6 +77,8 @@ export const lifeUc = (c?: LifeContract) => (c?.uc == null ? '—' : p(c.uc) + (
 export const lifeEntry = (c?: LifeContract) => (!c ? '—' : c.entree === 0 ? 'Gratuit' : p(c.entree));
 export const lifeEuros = (c?: LifeContract) => (c?.euros == null ? '—' : p(c.euros));
 
+export const lifeCost = (c?: LifeContract) => (c?.uc == null ? 99 : c.entree + 8 * c.uc);
+
 export type GroupBroker = Broker & { card_facts?: string[][] };
 
 /** Adapte la carte à la rubrique : le contrat d'assurance-vie ou le compte, et non les frais de bourse. */

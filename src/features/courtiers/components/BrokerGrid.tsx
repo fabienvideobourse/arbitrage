@@ -7,7 +7,7 @@ import { useFilterStore } from "@/lib/store";
 import { Broker, computeOverallScore } from "@/lib/brokers";
 import { BrokerCard } from "./BrokerCard";
 import { depositText, ifuText, orderCost, pct, platformText, spread, tableKind, type GroupKey } from "@/lib/broker-groups";
-import { DAILY, LIFE, lifeEntry, lifeEuros, lifeUc } from "@/lib/group-data";
+import { DAILY, LIFE, lifeCost, lifeEntry, lifeEuros, lifeUc } from "@/lib/group-data";
 import { Search, X, Share2, Check, LayoutGrid, LayoutList } from "lucide-react";
 
 export function BrokerGrid({ group, initialBrokers }: { group: GroupKey; initialBrokers: Broker[] }) {
@@ -135,7 +135,11 @@ export function BrokerGrid({ group, initialBrokers }: { group: GroupKey; initial
     // Trier — pour "score" et "fees" le badge partenaire n'a aucun effet
     const partnerBoostActive = sortBy !== "score" && sortBy !== "fees" && sortBy !== "trustpilot";
     switch (sortBy) {
-      case "fees":  list.sort((a, z) => z.score_fees - a.score_fees); break;
+      case "fees":
+        // Assurance-vie : coût du contrat sur 8 ans, et non les frais de bourse de l'établissement
+        if (group === "insurance") list.sort((a, z) => lifeCost(LIFE[a.slug]) - lifeCost(LIFE[z.slug]));
+        else list.sort((a, z) => z.score_fees - a.score_fees);
+        break;
       case "trustpilot": list.sort((a, z) => z.trustpilot_score - a.trustpilot_score); break;
       default: list.sort((a, z) => computeOverallScore(z) - computeOverallScore(a));
     }
@@ -150,7 +154,7 @@ export function BrokerGrid({ group, initialBrokers }: { group: GroupKey; initial
       });
     }
     return list;
-  }, [accountType, sortBy, maxDeposit, search, enrichedBrokers, assetClass, level, fiscality, platform, hasDCA, hasFractions, hasDemo]);
+  }, [accountType, sortBy, maxDeposit, search, enrichedBrokers, assetClass, level, fiscality, platform, hasDCA, hasFractions, hasDemo, group]);
 
   return (
     <div className="flex-1 min-w-0 overflow-hidden space-y-5">
