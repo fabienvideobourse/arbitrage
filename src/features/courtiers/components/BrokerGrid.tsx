@@ -187,7 +187,7 @@ export function BrokerGrid({ group, initialBrokers }: { group: GroupKey; initial
       </div>
       {/* Compteur résultats + toggle vue pleine largeur */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground">{filtered.length} {group === "crypto" ? "plateforme" : ["neobanque", "bank"].includes(group) ? "établissement" : group === "insurance" ? "contrat" : group === "all" ? "acteur" : "courtier"}{filtered.length !== 1 ? "s" : ""} comparé{filtered.length !== 1 ? "s" : ""}</p>
+        <p className="text-sm text-muted-foreground">{filtered.length} {group === "crypto" ? "plateforme" : ["neobanque", "bank"].includes(group) ? "établissement" : group === "insurance" ? "contrat" : group === "all" ? "acteur" : "courtier"}{filtered.length !== 1 ? "s" : ""} comparé{group === "crypto" ? "e" : ""}{filtered.length !== 1 ? "s" : ""}</p>
         <div style={{ display: "grid", gridTemplateColumns: "auto auto", gap: 6 }}>
           <button
             onClick={() => setViewMode("cards")}

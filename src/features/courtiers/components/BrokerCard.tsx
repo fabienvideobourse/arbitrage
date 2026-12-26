@@ -81,6 +81,26 @@ const LOGO_DOMAINS: Record<string, string> = {
   "soci-t-g-n-rale":     "societegenerale.fr",
 };
 
+// Chiffres clés des rubriques hors bourse. Une carte ne s'affiche qu'avec des données renseignées.
+function extraFacts(b: Broker): string[][] | null {
+  const f = (b.fees || {}) as any;
+  const eur = (v: number, per: string) => (v === 0 ? "Gratuit" : `${v.toLocaleString("fr-FR")} €${per}`);
+  const c = b.category as string;
+  if (c === "crypto" && f.taker?.montant != null) {
+    return [["Frais maker", pct(f.maker?.montant ?? f.taker.montant)], ["Frais taker", pct(f.taker.montant)], ["Dépôt minimum", depositText(b)]];
+  }
+  if (c === "neobanque" && f.standard?.montant != null) {
+    return [["Offre de base", eur(f.standard.montant, "/mois")], ["Dépôt minimum", depositText(b)], ["Création", b.founded ? String(b.founded) : "—"]];
+  }
+  if (c === "bank" && f.tenue_compte?.montant != null) {
+    return [["Tenue de compte", eur(f.tenue_compte.montant, "/an")], ["Carte", f.carte?.montant != null ? eur(f.carte.montant, "/an") : "—"], ["Virement", f.virement?.montant != null ? eur(f.virement.montant, "") : "—"]];
+  }
+  if (c === "insurance" && f.gestion_uc?.montant != null) {
+    return [["Gestion UC", `${pct(f.gestion_uc.montant)}/an`], ["Frais d'entrée", pct(f.entree?.montant)], ["Versement minimum", depositText(b)]];
+  }
+  return null;
+}
+
 function BrokerLogo({ broker }: { broker: Broker }) {
   const rawDomain = (broker as any).website || "";
   // Use website domain if available, otherwise fall back to LOGO_DOMAINS map
@@ -292,7 +312,7 @@ export function BrokerCard({
           ? [["1 000 € à Paris", paris.text], ["1 000 € aux US", us?.text ?? "—"], ["Frais de change", pct(broker.currency_fee)]]
           : (broker.fees as any)?.spread_forex
           ? [["Spread EUR/USD", spread(broker, "spread_forex")], ["Spread indices", spread(broker, "spread_indices")], ["Dépôt minimum", depositText(broker)]]
-          : null;
+          : extraFacts(broker);
         return facts && (
           <dl className="vbs-facts">
             {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
