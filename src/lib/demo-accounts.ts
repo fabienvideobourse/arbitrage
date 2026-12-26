@@ -28,7 +28,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
   { slug: 'prorealtime', name: 'ProRealTime', partner: true,
     href: 'https://www.prorealtime.com/fr/partner_redirect.phtml?from=videobourse-header',
     logo: 'https://videobourse.fr/wp-content/uploads/2026/12/logo-prorealtime-plateforme-trading.png',
-    page: 'https://videobourse.fr/plateformes-de-trading/prorealtime/', pageLabel: 'Notre présentation',
+    page: 'https://videobourse.fr/plateformes-de-trading/prorealtime/', pageLabel: 'Présentation',
     duration: 'Illimitée', capital: '30 000 €', platforms: 'ProRealTime Web et Mobile',
     products: 'Actions, indices, forex, futures', best: "S'entraîner avec de vrais outils d'analyse, sans choisir de courtier",
     cta: 'Essayer gratuitement', tags: ['illimite', 'actions', 'derives'] },
