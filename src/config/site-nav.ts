@@ -76,6 +76,8 @@ export const siteNav: SiteNavItem[] = [
       { label: 'Brokers CFD et Forex', href: '/comparatif/brokers-cfd-forex' },
       { label: 'Options et futures', href: '/comparatif/brokers-options-futures' },
       { label: 'Plateformes crypto', href: '/comparatif/plateformes-crypto' },
+      { label: 'Assurance-vie et PER', href: '/comparatif/assurance-vie' },
+      { label: 'Néobanques et banques en ligne', href: '/comparatif/neobanques' },
     ]},
   ]},
 ];

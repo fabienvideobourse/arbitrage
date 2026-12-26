@@ -11,6 +11,7 @@ export type GroupPage = {
   lead: string;
   sections: { h2: string; p: string[] }[];
   faq: { q: string; a: string }[];
+  links?: { t: string; u: string }[];
 };
 
 const YEAR = 2027;
@@ -117,10 +118,30 @@ export const GROUP_PAGES: GroupPage[] = [
   {
     key: 'neobanque', path: '/neobanques', tab: 'Néobanques',
     title: `Comparatif néobanques et banques en ligne ${YEAR} | VideoBourse`,
-    description: `Comparatif des néobanques et banques en ligne : abonnement, carte, paiements à l'étranger, retraits et services d'investissement.`,
+    description: `Comparatif des néobanques et banques en ligne : prix réel de la carte, paiements et retraits à l'étranger, comptes pro. BoursoBank, Fortuneo, Revolut, N26…`,
     h1: `Comparatif des néobanques et banques en ligne ${YEAR}`,
     lead: `Abonnement, carte, frais à l'étranger et services proposés. Certains liens sont des liens partenaires.`,
-    sections: [], faq: [],
+    sections: [
+      { h2: 'Quelle offre choisir selon votre usage ?', p: [
+        `Pour un compte principal gratuit, regardez BoursoBank, Fortuneo et Hello bank! : la carte est gratuite si vous l'utilisez au moins une fois par mois. Pour voyager, Fortuneo ne facture ni les paiements ni les retraits hors zone euro, même avec sa carte gratuite. Pour gérer plusieurs devises, comparez Revolut et Wise.`,
+        `Pour une activité professionnelle, Shine propose une formule gratuite limitée à quelques virements, puis des offres à partir de 9 € HT par mois. Qonto démarre au même prix, avec un paiement annuel.`,
+      ] },
+      { h2: 'Banque en ligne ou néobanque : quelle différence ?', p: [
+        `Une banque en ligne, comme BoursoBank ou Fortuneo, propose tous les services d'une banque : livrets, crédit, PEA et assurance-vie. Une néobanque se concentre sur le compte, la carte et l'application, avec une ouverture en quelques minutes.`,
+        `Vérifiez aussi le statut. Dans une banque de l'Union européenne, vos dépôts sont garantis jusqu'à 100 000 €. Chez un établissement de paiement, il n'y a pas cette garantie : votre argent est placé à part, sur des comptes séparés de ceux de l'entreprise.`,
+      ] },
+      { h2: 'Les frais à regarder', p: [
+        `« Gratuit » veut souvent dire « gratuit à condition d'utiliser la carte ». Regardez aussi les retraits hors zone euro, le change le week-end, la livraison de la carte et les frais d'incident. Les tarifs du tableau concernent l'offre de base, relevée en décembre 2026.`,
+        `Pour investir, une néobanque suffit rarement : le choix de titres y est souvent limité et le PEA absent. Un courtier spécialisé est en général mieux adapté.`,
+      ] },
+    ],
+    faq: [
+      { q: 'Quelle banque en ligne est vraiment gratuite ?', a: `BoursoBank, Fortuneo, Hello bank! et BforBank ont une offre gratuite si vous utilisez la carte au moins une fois par mois. N26 et Revolut n'imposent pas d'utilisation, mais la livraison de la carte physique est payante.` },
+      { q: 'Quelle carte choisir pour voyager hors zone euro ?', a: `Fortuneo ne facture ni les paiements ni les retraits. BoursoBank et N26 offrent les paiements, mais limitent ou facturent les retraits. Revolut est gratuit jusqu'à un plafond mensuel.` },
+      { q: 'Faut-il déclarer une néobanque aux impôts ?', a: `Oui si le compte est tenu à l'étranger : il se déclare chaque année avec le formulaire 3916. Un IBAN qui commence par FR ne suffit pas toujours à le savoir : vérifiez dans vos conditions quelle entité tient le compte.` },
+      { q: 'Peut-on ouvrir un PEA dans une néobanque ?', a: `Chez BoursoBank, Fortuneo, Hello bank! et BforBank, oui. Revolut et N26 n'en proposent pas.` },
+    ],
+    links: [{ t: 'comparatif PEA', u: '/comparatif/courtiers-pea' }, { t: 'comparatif assurance-vie', u: '/comparatif/assurance-vie' }, { t: 'combien investir en bourse', u: 'https://videobourse.fr/combien-investir-bourse/' }],
   },
   {
     key: 'bank', path: '/banques', tab: 'Banques',
@@ -132,11 +153,40 @@ export const GROUP_PAGES: GroupPage[] = [
   },
   {
     key: 'insurance', path: '/assurance-vie', tab: 'Assurance-vie',
-    title: `Comparatif assurance-vie en ligne ${YEAR} : frais des contrats | VideoBourse`,
-    description: `Comparatif des contrats d'assurance-vie en ligne : frais d'entrée, frais de gestion, arbitrages et supports disponibles.`,
-    h1: `Comparatif des assurances-vie en ligne ${YEAR}`,
-    lead: `Frais d'entrée, de gestion et d'arbitrage des contrats accessibles en ligne. Certains liens sont des liens partenaires.`,
-    sections: [], faq: [],
+    title: `Comparatif assurance-vie ${YEAR} : frais et rendements | VideoBourse`,
+    description: `Comparatif de 10 assurances-vie : frais d'entrée, frais de gestion, rendement du fonds en euros, versement minimum, PER et fiscalité.`,
+    h1: `Comparatif des assurances-vie ${YEAR}`,
+    lead: `Frais d'entrée, frais de gestion et rendement du fonds en euros : les contrats en ligne face à ceux des banques. Certains liens sont des liens partenaires.`,
+    sections: [
+      { h2: 'Comment choisir son assurance-vie ?', p: [
+        `Commencez par les frais d'entrée. Sur 10 000 € versés, 3 % représentent 300 € perdus dès le premier jour. Tous les contrats en ligne de cette page sont à 0 %, alors que les banques de réseau en facturent encore souvent. Ces frais se négocient.`,
+        `Regardez ensuite les frais de gestion annuels, prélevés chaque année sur les unités de compte : de 0,50 % à 0,85 % en gestion libre dans notre sélection. S'y ajoutent les frais propres à chaque fonds. Un ETF coûte souvent 0,1 à 0,5 % par an, contre 1,5 à 2 % pour un fonds classique.`,
+        `Enfin, vérifiez le choix de supports et le mode de gestion. En gestion libre, vous choisissez vos placements. En gestion pilotée, un professionnel s'en charge, avec des frais plus élevés. Pour Yomoni, le taux de 1,6 % est un maximum tout compris, frais des ETF inclus : il ne se compare pas directement aux autres.`,
+      ] },
+      { h2: 'Fonds en euros ou unités de compte ?', p: [
+        `Le fonds en euros est garanti par l'assureur, en général avant frais de gestion. Son rendement est connu une fois l'année terminée. Les unités de compte sont des fonds, des ETF, des SCPI ou des actions : elles peuvent rapporter plus, mais aussi baisser.`,
+        `Méfiez-vous des taux « boostés » : ils demandent presque toujours de placer 30 % ou plus en unités de compte, et ne durent qu'un an ou deux.`,
+      ] },
+      { h2: 'Quelle fiscalité ?', p: [
+        `Vous n'êtes imposé que si vous retirez de l'argent, et seulement sur la part des gains. Avant 8 ans, les gains sont taxés à 30 % : 12,8 % d'impôt et 17,2 % de prélèvements sociaux. Après 8 ans, un abattement annuel de 4 600 € s'applique sur les gains (9 200 € pour un couple). L'assurance-vie sert aussi à transmettre : jusqu'à 152 500 € par bénéficiaire sans droits, pour les versements faits avant 70 ans.`,
+        `Ouvrez tôt un contrat, même avec un petit versement : c'est la date d'ouverture qui compte pour les 8 ans.`,
+      ] },
+      { h2: 'Assurance-vie ou PER ?', p: [
+        `Le PER prépare la retraite. Les versements peuvent être déduits de vos revenus, dans certaines limites, mais l'argent est bloqué jusqu'à la retraite, sauf cas particuliers comme l'achat de la résidence principale. À la sortie, les sommes déduites sont imposées.`,
+        `Le PER est surtout intéressant si vous êtes imposé à 30 % ou plus. Sinon, l'assurance-vie est plus souple. La colonne PER du tableau indique les établissements qui en proposent un.`,
+      ] },
+      { h2: 'Comment lire ce comparatif ?', p: [
+        `Nous présentons un contrat par établissement. La note sur 10 porte sur l'établissement dans son ensemble, et non sur le contrat : fiez-vous d'abord aux frais. Les frais d'entrée sont des maximums. Les rendements 2025 sont nets de frais de gestion, avant prélèvements sociaux, et ne préjugent pas des suivants. Un tiret signifie que nous n'avons pas trouvé de chiffre assez fiable. Données relevées en décembre 2026 : lisez les conditions du contrat avant de souscrire.`,
+      ] },
+    ],
+    faq: [
+      { q: "Quelle est l'assurance-vie la moins chère ?", a: `Dans notre sélection, Linxea Spirit 2 et eToro e-Vie ont les frais de gestion les plus bas en gestion libre : 0,50 % par an sur les unités de compte, sans frais d'entrée ni d'arbitrage.` },
+      { q: "Peut-on transférer son assurance-vie dans une autre banque ?", a: `Pas directement, sauf vers un autre contrat du même assureur, en gardant l'ancienneté. Sinon, il faut faire un retrait et ouvrir un nouveau contrat, dont le délai de 8 ans repart de zéro.` },
+      { q: "L'argent d'une assurance-vie est-il bloqué ?", a: `Non. Vous pouvez retirer tout ou partie de votre argent à tout moment. Seule la fiscalité devient plus avantageuse après 8 ans.` },
+      { q: 'Assurance-vie ou PEA ?', a: `Le PEA convient mieux pour investir en actions, avec moins de frais. L'assurance-vie offre un fonds en euros garanti, pas de plafond et des avantages pour la transmission. Beaucoup d'épargnants ont les deux.` },
+      { q: "Mon argent est-il protégé si l'assureur fait faillite ?", a: `Le fonds de garantie des assurances de personnes couvre jusqu'à 70 000 € par personne et par assureur. Au-delà, il peut être prudent de répartir son épargne entre plusieurs assureurs.` },
+    ],
+    links: [{ t: 'comprendre les ETF', u: 'https://videobourse.fr/etf-bourse-definition/' }, { t: "l'investissement programmé", u: 'https://videobourse.fr/investissement-programme-dca/' }, { t: 'PEA ou compte-titres', u: 'https://videobourse.fr/pea-ou-compte-titres/' }, { t: 'comparatif PEA', u: '/comparatif/courtiers-pea' }],
   },
 ];
 

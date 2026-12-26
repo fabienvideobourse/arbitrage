@@ -308,7 +308,7 @@ export function BrokerCard({
       {(() => {
         const paris = orderCost(broker, "FR", 1000);
         const us = orderCost(broker, "US", 1000);
-        const facts = paris
+        const facts: string[][] | null = (broker as any).card_facts ? (broker as any).card_facts : paris
           ? [["1 000 € à Paris", paris.text], ["1 000 € aux US", us?.text ?? "—"], ["Frais de change", pct(broker.currency_fee)]]
           : (broker.fees as any)?.spread_forex
           ? [["Spread EUR/USD", spread(broker, "spread_forex")], ["Spread indices", spread(broker, "spread_indices")], ["Dépôt minimum", depositText(broker)]]

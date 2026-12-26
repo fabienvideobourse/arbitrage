@@ -7,6 +7,7 @@ import { brokerPageUrl } from '@/lib/broker-page';
 import { computeOverallScore } from '@/lib/brokers';
 import { inGroup, orderCost, spread, type GroupKey } from '@/lib/broker-groups';
 import { GROUP_PAGES, TOP_PICKS, type GroupPage } from '@/lib/broker-groups-content';
+import { forGroup } from '@/lib/group-data';
 import { getVisibleBrokers } from '@/lib/brokers-server';
 
 const BASE = 'https://videobourse.fr/comparatif';
@@ -14,7 +15,7 @@ const BASE = 'https://videobourse.fr/comparatif';
 export async function CourtiersPage({ page, showAll = false }: { page: GroupPage; showAll?: boolean }) {
   const group: GroupKey = showAll ? 'all' : page.key;
   const all = await getVisibleBrokers();
-  const brokers = all.filter((b) => inGroup(b, group)).sort((a, z) => computeOverallScore(z) - computeOverallScore(a));
+  const brokers = all.filter((b) => inGroup(b, group)).sort((a, z) => computeOverallScore(z) - computeOverallScore(a)).map((b) => forGroup(b, group));
   const isMain = page.key === 'trade' && !showAll;
   const updated = brokers.map((b) => (b as any).updated_at as string).filter(Boolean).sort().pop();
 
@@ -112,6 +113,7 @@ export async function CourtiersPage({ page, showAll = false }: { page: GroupPage
             )}
             <section>
               <h2>Pour aller plus loin</h2>
+              {page.links && <p>{page.links.map((l, i) => <span key={l.u}>{i > 0 && ', '}<a href={l.u}>{l.t}</a></span>)}.</p>}
               <p>
                 <a href='https://videobourse.fr/quel-est-le-meilleur-broker-courtier-banque-neobanque-exchange-arbitrage-vous-le-dira/'>Meilleur broker 2027 selon votre profil</a>,{' '}
                 <a href='https://videobourse.fr/code-promo-broker/'>codes promo et offres des courtiers</a>,{' '}

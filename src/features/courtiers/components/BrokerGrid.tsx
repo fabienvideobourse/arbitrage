@@ -7,6 +7,7 @@ import { useFilterStore } from "@/lib/store";
 import { Broker, computeOverallScore } from "@/lib/brokers";
 import { BrokerCard } from "./BrokerCard";
 import { depositText, ifuText, orderCost, pct, platformText, spread, tableKind, type GroupKey } from "@/lib/broker-groups";
+import { DAILY, LIFE, lifeEntry, lifeEuros, lifeUc } from "@/lib/group-data";
 import { Search, X, Share2, Check, LayoutGrid, LayoutList } from "lucide-react";
 
 export function BrokerGrid({ group, initialBrokers }: { group: GroupKey; initialBrokers: Broker[] }) {
@@ -254,11 +255,11 @@ const TABLE_COLS: Record<string, TableCol[]> = {
     { key:"depot",   label:"Dépôt min.",      getValue:depositText },
   ],
   neobanque: [
-    { key:"abo",     label:"Abonnement",      getValue:(b) => { const f=b.fees as any; if(f?.standard?.montant===0) return"Gratuit"; if(f?.standard?.montant!=null) return`${f.standard.montant}€/mois`; return"—"; }},
-    { key:"retrait", label:"Retrait",         getValue:(b) => b.withdrawal_fee===0?"Gratuit":b.withdrawal_fee?`${b.withdrawal_fee}€`:"—" },
-    { key:"etranger",label:"Étranger",        getValue:(b) => b.currency_fee?`${b.currency_fee}%`:"Gratuit" },
-    { key:"plafond", label:"Plafond retrait", getValue:(b) => { const f=b.fees as any; if(f?.retrait_especes_standard?.montant) return`${f.retrait_especes_standard.montant}€/mois`; return"—"; }},
-    { key:"extra",   label:"Service add.",    getValue:(b) => { const extras=[]; if((b as any).has_dca) extras.push("DCA"); if((b as any).has_fractions) extras.push("Fractions"); return extras.length?extras.join(", "):"—"; } },
+    { key:"abo",      label:"Offre de base",   getValue:(b) => DAILY[b.slug]?.abo ?? "—" },
+    { key:"cond",     label:"Condition",       getValue:(b) => DAILY[b.slug]?.condition ?? "—" },
+    { key:"paiement", label:"Paiement hors €", getValue:(b) => DAILY[b.slug]?.paiement ?? "—" },
+    { key:"retrait",  label:"Retrait hors €",  getValue:(b) => DAILY[b.slug]?.retrait ?? "—" },
+    { key:"pour",     label:"Pour qui",        getValue:(b) => DAILY[b.slug]?.pour ?? "—" },
   ],
   bank: [
     { key:"annual",   label:"Frais annuel",  getValue:(b) => { const fees=(b.fees||{}) as any; const tc=fees.tenue_compte; if(tc?.montant!=null) return tc.montant===0?"Gratuit":`${tc.montant}€/an`; if(b.custody_fee===0) return"Gratuit"; const u=(b as any).custody_fee_details==="%"?"%/an":"€/an"; return`${b.custody_fee}${u}`; } },
@@ -284,11 +285,13 @@ const TABLE_COLS: Record<string, TableCol[]> = {
     { key:"inact",    label:"Inactivité",    getValue:(b) => b.inactivity_fee===0?"Aucun":`${b.inactivity_fee}€/mois` },
   ],
   insurance: [
-    { key:"entree",   label:"Droit entrée",  getValue:(b) => { const f=b.fees as any; if(f?.entree?.montant!=null) return`${f.entree.montant}%`; return"Gratuit"; }},
-    { key:"annual",   label:"Frais annuel",  getValue:(b) => { if(!b.custody_fee) return"—"; const u=(b as any).custody_fee_details==="%"?"%/an":"€/an"; return`${b.custody_fee}${u}`; } },
-    { key:"arb",      label:"Arbitrage",     getValue:(b) => { const f=b.fees as any; if(f?.arbitrage?.montant!=null) return`${f.arbitrage.montant}€`; return"Gratuit"; }},
-    { key:"sortie",   label:"Sortie antic.", getValue:(b) => { const f=b.fees as any; if(f?.sortie_anticipee?.montant!=null) return`${f.sortie_anticipee.montant}%`; return"—"; }},
-    { key:"uc",       label:"Gestion UC",    getValue:(b) => { const f=b.fees as any; if(f?.gestion_uc?.montant!=null) return`${f.gestion_uc.montant}%/an`; return"—"; }},
+    { key:"contrat",  label:"Contrat",         getValue:(b) => LIFE[b.slug]?.contrat ?? "—" },
+    { key:"entree",   label:"Frais d'entrée",  getValue:(b) => lifeEntry(LIFE[b.slug]) },
+    { key:"uc",       label:"Gestion UC / an", getValue:(b) => lifeUc(LIFE[b.slug]) },
+    { key:"euros",    label:"Fonds € 2025",    getValue:(b) => lifeEuros(LIFE[b.slug]) },
+    { key:"min",      label:"Minimum",         getValue:(b) => LIFE[b.slug]?.min ? `${LIFE[b.slug].min} €` : "—" },
+    { key:"gestion",  label:"Gestion",         getValue:(b) => LIFE[b.slug]?.gestion ?? "—" },
+    { key:"per",      label:"PER",             getValue:(b) => b.accounts?.includes("PER") ? "Oui" : "—" },
   ],
 };
 
