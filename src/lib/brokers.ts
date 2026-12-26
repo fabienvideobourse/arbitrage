@@ -50,6 +50,7 @@ export type Broker = {
   order_types?: string[];
   etf_count?: number;
   welcome_offer?: string;
+  offer?: import('@/lib/offers').Offer | null;
   custody_fee_details?: string;
   inactivity_fee_details?: string;
   currency_fee_details?: string;

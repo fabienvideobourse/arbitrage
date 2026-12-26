@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Broker, estimateAnnualFees, computeOverallScore, scoreColor } from "@/lib/brokers";
 import { Star, ArrowUpRight, Check, Minus, TrendingUp } from "lucide-react";
 import { useState } from "react";
+import { currentOffer, offerEnd } from "@/lib/offers";
 import { depositText, orderCost, pct, spread } from "@/lib/broker-groups";
 
 type Props = {
@@ -193,6 +194,7 @@ export function BrokerCard({
   // Score affiché = toujours calculé depuis les critères (cohérence garantie)
   const displayScore = computeOverallScore(broker);
   const isTop = rank === 1;
+  const offer = currentOffer(broker.offer);
 
   return (
     <div
@@ -319,6 +321,14 @@ export function BrokerCard({
           </dl>
         );
       })()}
+
+      {/* Offre en cours */}
+      {offer && (
+        <div className="vbs-offer">
+          <p><b>{offer.title}</b>{offer.code && <> avec le code <strong>{offer.code}</strong></>}</p>
+          <small>{offer.terms}{offer.end && ` Jusqu'au ${offerEnd(offer)}.`}</small>
+        </div>
+      )}
 
       {/* Scores */}
       <div className="vbs-scores">
