@@ -62,7 +62,7 @@ export default async function Page() {
               <div key={p.slug}>
                 <span>{p.profile}</span>
                 <DemoLink d={r} className='vbs-pick-name'>{r.name}</DemoLink>
-                {r.page && <a className='vbs-pick-avis' href={r.page}>{r.pageLabel ?? "Lire l'avis"}</a>}
+                {r.page && <a className='vbs-pick-avis' href={r.page}>Lire l&apos;avis</a>}
                 <p>{p.why}</p>
                 <small>{r.duration === 'Illimitée' ? 'Durée illimitée' : r.duration}, {r.capital} fictifs</small>
                 <DemoLink d={r} className='vbs-pick-cta'>{r.cta ?? 'Ouvrir une démo'}</DemoLink>

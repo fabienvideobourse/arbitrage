@@ -34,7 +34,7 @@ export const siteNav: SiteNavItem[] = [
   { label: 'Comparatif', href: '/comparatif/brokers' },
   { label: 'Outils', href: `${S}/cours-de-bourse-direct/`, items: [
     { label: 'Plateformes', href: `${S}/plateformes-de-trading/`, items: [
-      { label: 'ProRealTime', href: `${S}/plateformes-de-trading/prorealtime/` },
+      { label: 'ProRealTime', href: `${S}/avis-prorealtime/` },
     ]},
     { label: 'Le trading automatique : principes, outils et risques', href: `${S}/trading-automatique/`, items: [
       { label: "Analyses Techniques via l'Intelligence Artificielle [Lutessia]", href: `${S}/analyses-techniques-via-intelligence-artificielle-lutessia/` },
