@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
+import { withLabel } from '@/lib/affiliate-label';
 
 export async function GET(
   request: NextRequest,
@@ -33,5 +34,5 @@ export async function GET(
     console.error('Demo tracking error:', err);
   }
 
-  return NextResponse.redirect(data.demo_url);
+  return NextResponse.redirect(withLabel(slug, data.demo_url, source));
 }

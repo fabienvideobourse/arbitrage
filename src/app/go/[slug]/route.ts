@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
+import { withLabel } from '@/lib/affiliate-label';
 
 export async function GET(
   request: NextRequest,
@@ -38,5 +39,5 @@ export async function GET(
   }
 
   // 4. Redirection
-  return NextResponse.redirect(data.affiliate_url);
+  return NextResponse.redirect(withLabel(slug, data.affiliate_url, source));
 }
