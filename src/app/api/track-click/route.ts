@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
+import { isBot } from '@/lib/is-bot';
 import { getGoLinks } from '@/lib/go-links';
 
 // Suivi des clics affiliés depuis le site WordPress (videobourse.fr).
@@ -28,6 +29,7 @@ const BROKERS: Array<[RegExp, string, string]> = [
 const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '');
 
 export async function POST(request: NextRequest) {
+  if (isBot(request.headers.get('user-agent'))) return new NextResponse(null, { status: 204 });
   try {
     const raw = await request.text();
     const body = JSON.parse(raw || '{}');

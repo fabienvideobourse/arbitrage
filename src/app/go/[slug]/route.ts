@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
+import { isRealVisit } from '@/lib/is-bot';
 import { withLabel } from '@/lib/affiliate-label';
 import { getGoLinks } from '@/lib/go-links';
 
@@ -17,7 +18,7 @@ export async function GET(
   const source = request.nextUrl.searchParams.get('src') || 'direct';
 
   // Le clic est enregistré après la réponse, pour ne pas faire attendre le visiteur
-  after(async () => {
+  if (isRealVisit(request.headers)) after(async () => {
     const { error } = await supabaseAdmin.from('affiliate_clicks').insert({
       broker_id: slug,
       broker_name: link[0],
