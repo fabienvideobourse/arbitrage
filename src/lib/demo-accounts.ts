@@ -82,7 +82,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
 
 export const DEMO_PICKS: { slug: string; profile: string; why: string }[] = [
   { slug: 'prorealtime', profile: 'Pour analyser et s\'entraîner', why: 'Portefeuille virtuel sans limite de durée, dans la plateforme elle-même.' },
-  { slug: 'interactive-brokers', profile: 'Pour les options et les futures', why: 'Le simulateur du compte Interactive Brokers, à relier à ProRealTime.' },
+  { slug: 'interactive-brokers', profile: 'Pour les options et les futures', why: 'Simulateur inclus avec le compte, et offre commune avec ProRealTime.' },
   { slug: 'xtb', profile: 'Pour débuter', why: 'xStation en français, avec un accès rapide aux principaux marchés.' },
   { slug: 'avatrade', profile: 'Pour MetaTrader et les options', why: 'MetaTrader 4 et 5, plus AvaOptions pour les options sur devises.' },
   { slug: 'ig', profile: 'Pour prendre son temps', why: 'Aucune limite de durée et un capital de départ réaliste.' },
