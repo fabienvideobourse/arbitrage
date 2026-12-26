@@ -66,16 +66,16 @@ export async function CourtiersPage({ page, showAll = false }: { page: GroupPage
         </nav>
 
         {picks.length > 0 && (
-          <section className='vbs-picks' aria-label='Notre sélection par profil'>
+          <section className='vbs-picks is-5' aria-label='Notre sélection par profil'>
             {picks.map(({ slug, profile, why, broker }) => {
               const paris = orderCost(broker!, 'FR', 1000);
-              const isCfd = slug === 'pepperstone';
+              const isCfd = slug === 'pepperstone' || slug === 'avatrade';
               return (
                 <div key={slug}>
                   <span>{profile}</span>
                   <a className='vbs-pick-name' href={brokerPageUrl(slug)}>{broker!.name}</a>
                   <p>{why}</p>
-                  <small>{isCfd ? `EUR/USD dès ${spread(broker!, 'spread_forex')}, hors commission` : paris ? `Ordre de 1 000 € à Paris : ${paris.text}` : ''}</small>
+                  <small>{isCfd ? `EUR/USD dès ${spread(broker!, 'spread_forex')}, ${slug === 'avatrade' ? 'sans' : 'hors'} commission` : paris ? `Ordre de 1 000 € à Paris : ${paris.text}` : ''}</small>
                   <a className='vbs-pick-cta' href={`/comparatif/go/${slug}?src=selection`} target='_blank' rel='noopener sponsored'>Ouvrir un compte</a>
                 </div>
               );

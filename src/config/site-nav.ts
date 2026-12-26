@@ -68,6 +68,7 @@ export const siteNav: SiteNavItem[] = [
       { label: 'Meilleur broker 2027', href: `${S}/quel-est-le-meilleur-broker-courtier-banque-neobanque-exchange-arbitrage-vous-le-dira/` },
     ]},
     { label: 'Codes promo et offres', href: `${S}/code-promo-broker/` },
+    { label: 'Comptes démo gratuits', href: '/comparatif/comptes-demo' },
     { label: 'Comparer par produit', href: '/comparatif/brokers', items: [
       { label: 'Courtiers PEA', href: '/comparatif/courtiers-pea' },
       { label: 'Comptes-titres', href: '/comparatif/comptes-titres' },

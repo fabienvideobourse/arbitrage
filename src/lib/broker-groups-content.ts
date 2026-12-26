@@ -155,5 +155,6 @@ export const TOP_PICKS: { slug: string; profile: string; why: string }[] = [
   { slug: 'interactive-brokers', profile: 'Trader sur tous les marchés', why: 'Actions, options, futures et forex, avec ProRealTime.' },
   { slug: 'bourse-direct', profile: 'Investir avec un PEA', why: 'Courtier français, ordres dès 0,99 € et IFU fourni.' },
   { slug: 'xtb', profile: 'Actions et ETF sans commission', why: '0 € de commission jusqu’à 100 000 € par mois, PEA disponible.' },
+  { slug: 'avatrade', profile: 'CFD, forex et options sur devises', why: 'MetaTrader, AvaOptions et compte démo gratuit.' },
   { slug: 'pepperstone', profile: 'Trader les CFD et le forex', why: 'Spreads serrés, MetaTrader et TradingView.' },
 ];
