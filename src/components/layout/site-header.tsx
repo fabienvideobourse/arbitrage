@@ -74,7 +74,7 @@ export function SiteHeader() {
               {siteNav.map((i) => i.items ? (
                 <details key={i.label}>
                   <summary>{i.label}</summary>
-                  <a href={i.href} {...ext(i)}>{i.label} : accueil</a>
+                  {i.items[0].href !== i.href && <a href={i.href} {...ext(i)}>{i.label} : accueil</a>}
                   {i.items.flatMap((s) => [s, ...(s.items ?? [])]).map((s) => (
                     <a key={i.label + s.label + s.href} href={s.href} {...ext(s)}>{s.label}</a>
                   ))}

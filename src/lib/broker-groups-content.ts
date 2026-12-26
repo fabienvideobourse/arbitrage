@@ -141,7 +141,7 @@ export const GROUP_PAGES: GroupPage[] = [
       { q: 'Faut-il déclarer une néobanque aux impôts ?', a: `Oui si le compte est tenu à l'étranger : il se déclare chaque année avec le formulaire 3916. Un IBAN qui commence par FR ne suffit pas toujours à le savoir : vérifiez dans vos conditions quelle entité tient le compte.` },
       { q: 'Peut-on ouvrir un PEA dans une néobanque ?', a: `Chez BoursoBank, Fortuneo, Hello bank! et BforBank, oui. Revolut et N26 n'en proposent pas.` },
     ],
-    links: [{ t: 'livrets et comptes à terme', u: 'https://videobourse.fr/livrets-comptes-a-terme/' }, { t: 'comparatif PEA', u: '/comparatif/courtiers-pea' }, { t: 'comparatif assurance-vie', u: '/comparatif/assurance-vie' }, { t: 'combien investir en bourse', u: 'https://videobourse.fr/combien-investir-bourse/' }],
+    links: [{ t: 'livrets et comptes à terme', u: 'https://videobourse.fr/livrets-comptes-a-terme/' }, { t: "transfert d'argent à l'étranger", u: 'https://videobourse.fr/transfert-argent-etranger/' }, { t: 'comparatif PEA', u: '/comparatif/courtiers-pea' }, { t: 'comparatif assurance-vie', u: '/comparatif/assurance-vie' }, { t: 'combien investir en bourse', u: 'https://videobourse.fr/combien-investir-bourse/' }],
   },
   {
     key: 'bank', path: '/banques', tab: 'Banques',
