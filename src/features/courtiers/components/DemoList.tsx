@@ -50,7 +50,7 @@ export function DemoList({ rows }: { rows: Row[] }) {
                   ? <i className='vbs-prt-symbol' style={{ backgroundImage: `url(${r.logoUrl})` }} aria-hidden />
                   // eslint-disable-next-line @next/next/no-img-element
                   : r.logoUrl && <img src={r.logoUrl} alt='' width={34} height={34} loading='lazy' />}
-                <span>{r.name}{r.page && <a href={r.page}>Lire l&apos;avis</a>}</span>
+                <span>{r.page ? r.name : r.href ? <DemoLink d={r} className='vbs-demo-name'>{r.name}</DemoLink> : r.name}{r.page && <a href={r.page}>Lire l&apos;avis</a>}</span>
               </th>
               <td data-l='Durée'><span><b>{r.duration}</b>{r.durationNote && <small>{r.durationNote}</small>}</span></td>
               <td data-l='Capital virtuel'><b>{r.capital}</b></td>

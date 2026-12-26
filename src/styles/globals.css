@@ -647,6 +647,8 @@ body { background: #eaeaea; }
 .vbs-prt-symbol { float: left; width: 27px; height: 33px; margin: 0 15px 0 4px; background: no-repeat left center / auto 100%; }
 .vbs-demo tbody th span { display: block; overflow: hidden; }
 .vbs-demo tbody th a { display: block; font-size: 13px; font-weight: 400; color: #1b4f8f; text-decoration: underline; }
+a.vbs-demo-name, .vbs-demo tbody th a.vbs-demo-name { font-size: 16px; font-weight: 700; color: #0b2545; text-decoration: none; }
+.vbs-demo tbody th a.vbs-demo-name:hover { text-decoration: underline; }
 .vbs-demo b { color: #0b2545; }
 .vbs-demo td:nth-child(3) { white-space: nowrap; }
 .vbs-demo small { display: block; font-size: 13px; color: #566779; }
@@ -664,6 +666,18 @@ body { background: #eaeaea; }
   .vbs-demo-cta { display: block; margin-top: 6px; padding: 12px; }
   .vbs-demo-filters span { margin-left: 0; width: 100%; }
 }
+
+/* Encart d'inscription aux offres */
+.vbs-signup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: 12px 32px; margin-top: 24px; padding: 20px 24px; background: #f2f6fb; border-radius: 10px; }
+.vbs-signup h2 { font-size: 19px; line-height: 26px; font-weight: 700; color: #0b2545; }
+.vbs-signup p { margin: 2px 0 0; font-size: 14px; line-height: 21px; color: #2b3a4a; }
+.vbs-signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.vbs-signup input { flex: 1 1 200px; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid #8a9bb0; border-radius: 8px; background: #fff; color: #0b2545; font-size: 16px; }
+.vbs-signup button { height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: #f4b400; color: #0b2545; font-size: 15px; font-weight: 700; cursor: pointer; }
+.vbs-signup button:hover { background: #e0a600; }
+.vbs-signup [role=alert] { flex-basis: 100%; color: #b3261e; }
+.vbs-signup .vbs-signup-ok { font-weight: 600; color: #14703c; }
+@media (max-width: 800px) { .vbs-signup { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; } }
 
 /* Passage fluide entre le site, le comparatif et le forum */
 @view-transition { navigation: auto; }

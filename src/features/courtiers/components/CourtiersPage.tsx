@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PageContainer from '@/components/layout/page-container';
 import { BrokerFilters } from './BrokerFilters';
 import { BrokerGrid } from './BrokerGrid';
+import { OffersSignup } from './OffersSignup';
 import { brokerPageUrl } from '@/lib/broker-page';
 import { computeOverallScore } from '@/lib/brokers';
 import { inGroup, orderCost, spread, type GroupKey } from '@/lib/broker-groups';
@@ -87,6 +88,8 @@ export async function CourtiersPage({ page, showAll = false }: { page: GroupPage
           <BrokerFilters group={group} />
           <BrokerGrid key={group} group={group} initialBrokers={brokers} />
         </div>
+
+        {isMain && <OffersSignup />}
 
         {!showAll && (
           <div className='vbs-guide'>

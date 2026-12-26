@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import PageContainer from '@/components/layout/page-container';
 import { DemoLink, DemoList } from '@/features/courtiers/components/DemoList';
+import { OffersSignup } from '@/features/courtiers/components/OffersSignup';
 import { DEMO_ACCOUNTS, DEMO_CHECKED, DEMO_FAQ, DEMO_PICKS } from '@/lib/demo-accounts';
 import { brokerPageUrl } from '@/lib/broker-page';
 import { getVisibleBrokers } from '@/lib/brokers-server';
@@ -54,13 +55,13 @@ export default async function Page() {
           <p className='vbs-lead'>Entraînez-vous avec de l&apos;argent fictif avant de risquer le vôtre. Durée, capital virtuel, plateformes : voici les {rows.length} comptes démo gratuits à connaître. Nos partenaires apparaissent en premier.</p>
         </div>
 
-        <section className='vbs-picks' aria-label='Notre sélection de comptes démo'>
+        <section className='vbs-picks is-5' aria-label='Notre sélection de comptes démo'>
           {DEMO_PICKS.map((p) => {
             const r = rows.find((x) => x.slug === p.slug)!;
             return (
               <div key={p.slug}>
                 <span>{p.profile}</span>
-                {r.page ? <a className='vbs-pick-name' href={r.page}>{r.name}</a> : <b className='vbs-pick-name'>{r.name}</b>}
+                {r.page ? <a className='vbs-pick-name' href={r.page}>{r.name}</a> : <DemoLink d={r} className='vbs-pick-name'>{r.name}</DemoLink>}
                 <p>{p.why}</p>
                 <small>{r.duration === 'Illimitée' ? 'Durée illimitée' : r.duration}, {r.capital} fictifs</small>
                 <DemoLink d={r} className='vbs-pick-cta'>{r.cta ?? 'Ouvrir une démo'}</DemoLink>
@@ -70,6 +71,8 @@ export default async function Page() {
         </section>
 
         <DemoList rows={rows} />
+
+        <OffersSignup />
 
         <div className='vbs-guide'>
           <section>
