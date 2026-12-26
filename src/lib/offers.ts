@@ -6,6 +6,8 @@ export type Offer = {
   terms: string;
   /** Dernier jour de validité (AAAA-MM-JJ). Sans date : offre permanente. */
   end?: string;
+  /** 'av' : offre propre à l'assurance-vie. */
+  product?: 'av';
 };
 
 const parisDay = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });

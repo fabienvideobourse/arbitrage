@@ -85,12 +85,13 @@ export type GroupBroker = Broker & { card_facts?: string[][] };
 export function forGroup(b: Broker, g: GroupKey): GroupBroker {
   if (g === 'insurance' && LIFE[b.slug]) {
     const c = LIFE[b.slug];
-    return { ...b, tagline: `${c.contrat}, assuré par ${c.assureur}`, pros: c.plus, cons: c.moins, deposit_minimum: (c.min ?? null) as unknown as number,
+    // Une offre de courtage n'a rien à faire sur un contrat d'assurance-vie
+    return { ...b, offer: b.offer?.product === 'av' ? b.offer : null, tagline: `${c.contrat}, assuré par ${c.assureur}`, pros: c.plus, cons: c.moins, deposit_minimum: (c.min ?? null) as unknown as number,
       card_facts: [["Frais d'entrée", c.entree === 0 ? 'Aucun' : `${p(c.entree)} max.`], ['Frais de gestion', c.uc == null ? '—' : `${p(c.uc)}/an`], c.euros != null ? ['Fonds en euros 2025', p(c.euros)] : ['Versement minimum', c.min ? `${c.min.toLocaleString('fr-FR')} €` : '—']] };
   }
   if (g === 'neobanque' && DAILY[b.slug]) {
     const d = DAILY[b.slug];
-    return { ...b, card_facts: [['Offre de base', d.abo], ['Paiement hors zone euro', d.paiement], ['Retrait hors zone euro', d.retrait]] };
+    return { ...b, offer: null, card_facts: [['Offre de base', d.abo], ['Paiement hors zone euro', d.paiement], ['Retrait hors zone euro', d.retrait]] };
   }
   return b;
 }
