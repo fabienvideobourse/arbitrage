@@ -78,6 +78,7 @@ export const siteNav: SiteNavItem[] = [
       { label: 'Plateformes crypto', href: '/comparatif/plateformes-crypto' },
       { label: 'Assurance-vie et PER', href: '/comparatif/assurance-vie' },
       { label: 'Néobanques et banques en ligne', href: '/comparatif/neobanques' },
+      { label: 'Livrets et comptes à terme', href: 'https://videobourse.fr/livrets-comptes-a-terme/' },
     ]},
   ]},
 ];

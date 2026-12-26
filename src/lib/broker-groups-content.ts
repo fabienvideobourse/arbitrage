@@ -141,7 +141,7 @@ export const GROUP_PAGES: GroupPage[] = [
       { q: 'Faut-il déclarer une néobanque aux impôts ?', a: `Oui si le compte est tenu à l'étranger : il se déclare chaque année avec le formulaire 3916. Un IBAN qui commence par FR ne suffit pas toujours à le savoir : vérifiez dans vos conditions quelle entité tient le compte.` },
       { q: 'Peut-on ouvrir un PEA dans une néobanque ?', a: `Chez BoursoBank, Fortuneo, Hello bank! et BforBank, oui. Revolut et N26 n'en proposent pas.` },
     ],
-    links: [{ t: 'comparatif PEA', u: '/comparatif/courtiers-pea' }, { t: 'comparatif assurance-vie', u: '/comparatif/assurance-vie' }, { t: 'combien investir en bourse', u: 'https://videobourse.fr/combien-investir-bourse/' }],
+    links: [{ t: 'livrets et comptes à terme', u: 'https://videobourse.fr/livrets-comptes-a-terme/' }, { t: 'comparatif PEA', u: '/comparatif/courtiers-pea' }, { t: 'comparatif assurance-vie', u: '/comparatif/assurance-vie' }, { t: 'combien investir en bourse', u: 'https://videobourse.fr/combien-investir-bourse/' }],
   },
   {
     key: 'bank', path: '/banques', tab: 'Banques',
@@ -186,7 +186,7 @@ export const GROUP_PAGES: GroupPage[] = [
       { q: 'Assurance-vie ou PEA ?', a: `Le PEA convient mieux pour investir en actions, avec moins de frais. L'assurance-vie offre un fonds en euros garanti, pas de plafond et des avantages pour la transmission. Beaucoup d'épargnants ont les deux.` },
       { q: "Mon argent est-il protégé si l'assureur fait faillite ?", a: `Le fonds de garantie des assurances de personnes couvre jusqu'à 70 000 € par personne et par assureur. Au-delà, il peut être prudent de répartir son épargne entre plusieurs assureurs.` },
     ],
-    links: [{ t: 'comprendre les ETF', u: 'https://videobourse.fr/etf-bourse-definition/' }, { t: "l'investissement programmé", u: 'https://videobourse.fr/investissement-programme-dca/' }, { t: 'PEA ou compte-titres', u: 'https://videobourse.fr/pea-ou-compte-titres/' }, { t: 'comparatif PEA', u: '/comparatif/courtiers-pea' }],
+    links: [{ t: 'livrets et comptes à terme', u: 'https://videobourse.fr/livrets-comptes-a-terme/' }, { t: 'comprendre les ETF', u: 'https://videobourse.fr/etf-bourse-definition/' }, { t: "l'investissement programmé", u: 'https://videobourse.fr/investissement-programme-dca/' }, { t: 'PEA ou compte-titres', u: 'https://videobourse.fr/pea-ou-compte-titres/' }, { t: 'comparatif PEA', u: '/comparatif/courtiers-pea' }],
   },
 ];
 
