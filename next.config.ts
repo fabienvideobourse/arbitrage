@@ -54,6 +54,14 @@ const nextConfig: NextConfig = {
       ...Object.entries(AVIS_PAGES).flatMap(([slug, destination]) =>
         [`/dashboard/courtiers/${slug}`, `/avis/${slug}`].map((source) => ({ source, destination, statusCode: 301 as const })),
       ),
+      // Anciens comparatifs WordPress : le Worker Cloudflare envoie ici tout /comparatif*
+      ...([
+        ['/comparatif-courtiers-bourse', '/brokers'],
+        ['/comparatif-banques', '/banques'],
+        ['/comparatif-exchanges-brokers-en-crypto-monnaies', '/plateformes-crypto'],
+      ] as const).map(([source, to]) => ({
+        source, destination: `https://videobourse.fr/comparatif${to}`, basePath: false as const, statusCode: 301 as const,
+      })),
       // Anciennes adresses (avant le 26/12/2026)
       { source: '/dashboard/courtiers/:slug', destination: '/avis/:slug', statusCode: 301 as const },
       { source: '/dashboard/courtiers', destination: '/brokers', statusCode: 301 as const },

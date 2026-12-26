@@ -60,6 +60,7 @@ export function depositText(b: Broker): string {
 
 /** IFU : « Non » seulement quand le compte est tenu à l'étranger, sinon donnée non renseignée. */
 export function ifuText(b: Broker): string {
+  if (b.slug === 'interactive-brokers') return 'PEA seul';
   if ((b as any).provides_ifu) return 'Oui';
   return (b as any).is_foreign ? 'Non' : '—';
 }
