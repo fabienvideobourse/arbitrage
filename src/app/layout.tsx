@@ -1,3 +1,5 @@
+import { GoDirect } from '@/components/layout/go-direct';
+import { getGoLinks } from '@/lib/go-links';
 import Providers from '@/components/layout/providers';
 import { Toaster } from '@/components/ui/sonner';
 import { DEFAULT_THEME, THEMES } from '@/components/themes/theme.config';
@@ -45,6 +47,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const goLinks = await getGoLinks();
   const cookieStore = await cookies();
   const activeThemeValue = cookieStore.get('active_theme')?.value;
   const isValidTheme = THEMES.some((t) => t.value === activeThemeValue);
@@ -67,6 +70,7 @@ export default async function RootLayout({
             <Providers activeThemeValue={themeToApply}>
               <Toaster />
               {children}
+              <GoDirect links={goLinks} />
             </Providers>
           </ThemeProvider>
         </NuqsAdapter>

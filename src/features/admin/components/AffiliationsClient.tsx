@@ -52,7 +52,7 @@ export function AffiliationsClient() {
     <div className="rounded-xl border border-border bg-card">
       <div className="border-b border-border px-6 py-4">
         <h3 className="font-semibold">URLs d&apos;affiliation</h3>
-        <p className="text-sm text-muted-foreground">Les modifications sont sauvegardées en base et prises en compte immédiatement sur les redirections /go/[slug].</p>
+        <p className="text-sm text-muted-foreground">Les modifications sont sauvegardées en base et prises en compte sur le site en 5 minutes environ.</p>
       </div>
       <div className="divide-y divide-border">
         {rows.map((broker) => (

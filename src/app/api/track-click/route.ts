@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
+import { getGoLinks } from '@/lib/go-links';
 
 // Suivi des clics affiliés depuis le site WordPress (videobourse.fr).
 // Appelé en navigator.sendBeacon par un petit script présent sur toutes les pages.
@@ -30,6 +31,23 @@ export async function POST(request: NextRequest) {
   try {
     const raw = await request.text();
     const body = JSON.parse(raw || '{}');
+
+    // Boutons du comparatif (GoDirect) : même enregistrement que la redirection /go
+    if (body.slug) {
+      const slug = clip(body.slug, 60);
+      const link = (await getGoLinks())[slug];
+      if (!link) return new NextResponse(null, { status: 204 });
+      const { error } = await supabaseAdmin.from('affiliate_clicks').insert({
+        broker_id: slug,
+        broker_name: link[0],
+        source: clip(body.source, 80) || 'direct',
+        user_agent: request.headers.get('user-agent') ?? null,
+        ip_address: request.headers.get('x-forwarded-for')?.split(',')[0] ?? null,
+      });
+      if (error) console.error('track-click insert error:', error.message);
+      return new NextResponse(null, { status: 204 });
+    }
+
     const url = clip(body.url, 500);
     const label = clip(body.label, 120);
     const page = clip(body.page, 200) || '/';
