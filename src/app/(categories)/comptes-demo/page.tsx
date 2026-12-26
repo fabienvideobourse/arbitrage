@@ -96,7 +96,7 @@ export default async function Page() {
               <a href='https://videobourse.fr/debuter-en-bourse-trading/'>débuter en bourse</a> et{' '}
               <a href='https://videobourse.fr/forum-trading-bourse/viewforum.php?f=13'>questions aux membres du forum</a>.
             </p>
-            <p className='vbs-maj'>Conditions vérifiées le {DEMO_CHECKED}. Elles changent souvent : confirmez-les sur le site du courtier.</p>
+            <p className='vbs-maj'>Conditions relevées le {DEMO_CHECKED}. Elles changent souvent : confirmez-les sur le site du courtier.</p>
           </section>
         </div>
       </div>
