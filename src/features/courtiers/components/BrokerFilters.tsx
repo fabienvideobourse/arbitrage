@@ -21,8 +21,8 @@ function accountsFor(group: GroupKey) {
   if (group === "trade" || group === "cto" || group === "derives") {
     return ACCOUNTS.filter((a) => a.value !== "AV" && a.value !== "PER");
   }
-  if (group === "insurance") return ACCOUNTS.filter((a) => a.value === "AV" || a.value === "PER");
-  if (group === "neobanque") return ACCOUNTS.filter((a) => a.value === "PEA" || a.value === "CTO" || a.value === "AV");
+  if (group === "insurance") return ACCOUNTS.filter((a) => a.value === "all" || a.value === "AV" || a.value === "PER");
+  if (group === "neobanque") return ACCOUNTS.filter((a) => a.value === "all" || a.value === "PEA" || a.value === "CTO" || a.value === "AV");
   return ACCOUNTS;
 }
 

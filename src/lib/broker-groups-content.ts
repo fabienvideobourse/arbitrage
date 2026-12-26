@@ -161,7 +161,7 @@ export const GROUP_PAGES: GroupPage[] = [
       { h2: 'Comment choisir son assurance-vie ?', p: [
         `Commencez par les frais d'entrée. Sur 10 000 € versés, 3 % représentent 300 € perdus dès le premier jour. Tous les contrats en ligne de cette page sont à 0 %, alors que les banques de réseau en facturent encore souvent. Ces frais se négocient.`,
         `Regardez ensuite les frais de gestion annuels, prélevés chaque année sur les unités de compte : de 0,50 % à 0,85 % en gestion libre dans notre sélection. S'y ajoutent les frais propres à chaque fonds. Un ETF coûte souvent 0,1 à 0,5 % par an, contre 1,5 à 2 % pour un fonds classique.`,
-        `Enfin, vérifiez le choix de supports et le mode de gestion. En gestion libre, vous choisissez vos placements. En gestion pilotée, un professionnel s'en charge, avec des frais plus élevés. Pour Yomoni, le taux de 1,6 % est un maximum tout compris, frais des ETF inclus : il ne se compare pas directement aux autres.`,
+        `Enfin, vérifiez le choix de supports et le mode de gestion. En gestion libre, vous choisissez vos placements. En gestion pilotée, un professionnel s'en charge, avec des frais plus élevés. Pour Yomoni (*), le taux de 1,6 % est un maximum tout compris, frais des ETF inclus : il ne se compare pas directement aux autres.`,
       ] },
       { h2: 'Fonds en euros ou unités de compte ?', p: [
         `Le fonds en euros est garanti par l'assureur, en général avant frais de gestion. Son rendement est connu une fois l'année terminée. Les unités de compte sont des fonds, des ETF, des SCPI ou des actions : elles peuvent rapporter plus, mais aussi baisser.`,

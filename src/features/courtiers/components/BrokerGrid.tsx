@@ -294,8 +294,8 @@ const TABLE_COLS: Record<string, TableCol[]> = {
     { key:"uc",       label:"Gestion UC / an", getValue:(b) => lifeUc(LIFE[b.slug]) },
     { key:"euros",    label:"Fonds € 2025",    getValue:(b) => lifeEuros(LIFE[b.slug]) },
     { key:"min",      label:"Minimum",         getValue:(b) => LIFE[b.slug]?.min ? `${LIFE[b.slug].min} €` : "—" },
-    { key:"gestion",  label:"Gestion",         getValue:(b) => LIFE[b.slug]?.gestion ?? "—" },
     { key:"per",      label:"PER",             getValue:(b) => b.accounts?.includes("PER") ? "Oui" : "—" },
+    { key:"gestion",  label:"Gestion",         getValue:(b) => LIFE[b.slug]?.gestion ?? "—" },
   ],
 };
 
