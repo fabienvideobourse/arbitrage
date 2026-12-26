@@ -61,6 +61,7 @@ export async function CourtiersPage({ page, showAll = false }: { page: GroupPage
           {GROUP_PAGES.map((g) => (
             <Link key={g.key} href={g.path} prefetch={false} aria-current={!showAll && g.key === page.key ? 'page' : undefined}>{g.tab}</Link>
           ))}
+          <Link href='/comptes-demo' prefetch={false}>Comptes démo</Link>
           <Link href='/brokers?category=all' prefetch={false} aria-current={showAll ? 'page' : undefined}>Tout afficher</Link>
         </nav>
 
@@ -111,7 +112,7 @@ export async function CourtiersPage({ page, showAll = false }: { page: GroupPage
               <p>
                 <a href='https://videobourse.fr/quel-est-le-meilleur-broker-courtier-banque-neobanque-exchange-arbitrage-vous-le-dira/'>Meilleur broker 2027 selon votre profil</a>,{' '}
                 <a href='https://videobourse.fr/quel-courtier-pour-prorealtime/'>quel courtier pour ProRealTime</a>,{' '}
-                <a href='https://videobourse.fr/brokers-et-courtiers/compte-demo/'>comptes démo de trading</a> et{' '}
+                <Link href='/comptes-demo' prefetch={false}>comptes démo de trading</Link> et{' '}
                 <a href='https://videobourse.fr/forum-trading-bourse/viewforum.php?f=13'>avis des membres sur le forum</a>.
               </p>
               {updated && <p className='vbs-maj'>Données mises à jour le {new Date(updated).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })}.</p>}

@@ -487,7 +487,12 @@ body { background: #eaeaea; }
 .vbs-nav { position: sticky; top: 0; z-index: 60; background: #00172d; }
 .vbs-nav a { text-decoration: none; }
 .vbs-desktop ul { list-style: none; margin: 0; padding: 0; }
-.vbs-desktop > ul { display: flex; }
+.vbs-desktop { display: flex; align-items: center; }
+.vbs-desktop > ul { display: flex; flex: 1 1 auto; }
+.vbs-nav-social { display: flex; flex: 0 0 auto; padding-left: 14px; }
+.vbs-nav-social a { display: flex; padding: 8px 5px; color: #a9bcd3; }
+.vbs-nav-social a:hover { color: #f4b400; }
+@media (max-width: 1330px) { .vbs-desktop .vbs-nav-social a:nth-child(n+6) { display: none; } }
 .vbs-desktop > ul > li { position: relative; flex: 1 1 auto; text-align: center; }
 .vbs-desktop > ul > li > a {
   display: flex; align-items: center; justify-content: center; gap: 6px; padding: 15px 10px;
@@ -515,6 +520,8 @@ body { background: #eaeaea; }
 .vbs-desktop > ul > li:last-child > ul { left: auto; right: 0; }
 .vbs-desktop > ul > li:last-child ul ul { left: auto; right: 100%; }
 
+.vbs-mobile .vbs-nav-social { margin-left: auto; margin-right: 8px; padding: 0; }
+.vbs-mobile .vbs-nav-social a { padding: 10px 7px; }
 .vbs-mobile { display: none; position: relative; align-items: center; justify-content: space-between; height: 50px; padding: 0 15px; }
 .vbs-mobile > button { display: flex; flex-direction: column; gap: 5px; padding: 10px 0 10px 10px; background: none; border: 0; cursor: pointer; }
 .vbs-mobile > button span { width: 20px; height: 2px; background: #fff; }
@@ -618,4 +625,36 @@ body { background: #eaeaea; }
   .vbs-main h1.text-2xl { font-size: 22px; }
   .vbs-tabs button span { display: none; }
   .vbs-footer-txt { padding: 30px 15px; }
+}
+
+/* Comptes démo */
+.vbs-demo-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 14px; }
+.vbs-demo-filters button { min-height: 36px; padding: 0 14px; border: 1px solid #c9d5e3; border-radius: 8px; background: #fff; color: #1b4f8f; font-size: 14px; cursor: pointer; }
+.vbs-demo-filters button[aria-pressed=true] { background: #0b2545; border-color: #0b2545; color: #fff; }
+.vbs-demo-filters span { margin-left: auto; font-size: 14px; color: #566779; }
+.vbs-demo { width: 100%; border-collapse: collapse; background: #fff; font-size: 14.5px; line-height: 1.45; color: #2b3a4a; }
+.vbs-demo thead th { padding: 10px 12px; text-align: left; font-size: 13px; font-weight: 600; color: #566779; border-bottom: 2px solid #0b2545; }
+.vbs-demo tbody tr { border-bottom: 1px solid #e3e8ef; }
+.vbs-demo tbody th, .vbs-demo td { padding: 14px 12px; text-align: left; vertical-align: middle; }
+.vbs-demo tbody th { font-size: 16px; font-weight: 700; color: #0b2545; }
+.vbs-demo tbody th img { float: left; width: 34px; height: 34px; margin-right: 12px; border-radius: 7px; object-fit: contain; }
+.vbs-demo tbody th img.is-wide { object-fit: cover; object-position: left; background: #03162c; }
+.vbs-demo tbody th span { display: block; overflow: hidden; }
+.vbs-demo tbody th a { display: block; font-size: 13px; font-weight: 400; color: #1b4f8f; text-decoration: underline; }
+.vbs-demo b { color: #0b2545; }
+.vbs-demo td:nth-child(3) { white-space: nowrap; }
+.vbs-demo small { display: block; font-size: 13px; color: #566779; }
+.vbs-demo-cta { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #f4b400; color: #0b2545; font-weight: 700; white-space: nowrap; text-align: center; }
+.vbs-demo-cta:hover { background: #e0a600; }
+.vbs-demo-cta.is-plain { background: #fff; box-shadow: inset 0 0 0 1px #c9d5e3; color: #1b4f8f; }
+@media (max-width: 1000px) {
+  .vbs-demo thead { display: none; }
+  .vbs-demo, .vbs-demo tbody, .vbs-demo tr, .vbs-demo tbody th, .vbs-demo td { display: block; }
+  .vbs-demo tbody tr { margin-bottom: 14px; padding: 14px 16px; border: 1px solid #e3e8ef; border-radius: 10px; }
+  .vbs-demo tbody th { padding: 0 0 8px; }
+  .vbs-demo td { padding: 6px 0; }
+  .vbs-demo td[data-l] { display: grid; grid-template-columns: 104px 1fr; gap: 10px; white-space: normal !important; }
+  .vbs-demo td[data-l]::before { content: attr(data-l); color: #566779; font-size: 13.5px; }
+  .vbs-demo-cta { display: block; margin-top: 6px; padding: 12px; }
+  .vbs-demo-filters span { margin-left: 0; width: 100%; }
 }

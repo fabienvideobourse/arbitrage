@@ -29,7 +29,7 @@ export const siteNav: SiteNavItem[] = [
     { label: 'Fiches de Formation', href: `${S}/formation-bourse-trading/` },
     { label: 'La Structure', href: 'https://lastructure.videobourse.fr/' },
     { label: 'Formations partenaires', href: `${S}/formations-partenaires/` },
-    { label: 'Comptes Démos Trading', href: `${S}/brokers-et-courtiers/compte-demo/` },
+    { label: 'Comptes Démos Trading', href: '/comparatif/comptes-demo' },
   ]},
   { label: 'Comparatif', href: '/comparatif/brokers' },
   { label: 'Outils', href: `${S}/cours-de-bourse-direct/`, items: [

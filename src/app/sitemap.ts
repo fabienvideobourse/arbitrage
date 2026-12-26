@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: g.key === 'trade' ? 1.0 : 0.9,
     })),
+    { url: `${BASE}/comptes-demo`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     {
       url: `${BASE}/simulateur-frais`,
       lastModified: now,

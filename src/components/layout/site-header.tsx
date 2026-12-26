@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { BANNER, SITE_LOGO, siteNav, type SiteNavItem } from '@/config/site-nav';
+import { SocialLinks } from './social-links';
 
 // En-tête identique à celui de videobourse.fr (menu + bannière).
 
@@ -57,12 +58,14 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
+          <SocialLinks className='vbs-nav-social' size={18} />
         </nav>
         <div className='vbs-mobile'>
           <a href='https://videobourse.fr/' aria-label="VideoBourse, page d'accueil">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={SITE_LOGO} alt='VideoBourse' width={34} height={34} />
           </a>
+          <SocialLinks className='vbs-nav-social' size={20} max={5} />
           <button type='button' aria-expanded={open} aria-label='Menu' onClick={() => setOpen(!open)}>
             <span /><span /><span />
           </button>
