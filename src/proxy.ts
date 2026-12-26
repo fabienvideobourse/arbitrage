@@ -7,7 +7,7 @@ import { ADMIN_COOKIE, verifySessionToken } from '@/lib/admin-session';
 const PUBLIC_GET = [
   /^\/api\/brokers(\/[^/]+)?$/,
   /^\/api\/etfs(\/[^/]+)?$/,
-  /^\/api\/offers(\/[^/]+)?$/,
+  /^\/api\/offers(\/(?!newsletter$)[^/]+)?$/, // la liste des inscrits reste réservée à l'admin
   /^\/api\/content$/,
 ];
 

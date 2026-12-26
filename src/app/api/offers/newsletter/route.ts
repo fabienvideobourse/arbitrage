@@ -19,8 +19,6 @@ async function pushToBrevo(email: string): Promise<void> {
     updateEnabled: true,
   };
 
-  console.log('[Brevo] Sending payload:', JSON.stringify(payload));
-
   const res = await fetch('https://api.brevo.com/v3/contacts', {
     method: 'POST',
     headers: {
@@ -33,7 +31,6 @@ async function pushToBrevo(email: string): Promise<void> {
 
   const text = await res.text();
   console.log('[Brevo] Response status:', res.status);
-  console.log('[Brevo] Response body:', text);
 
   if (!res.ok) {
     console.error('[Brevo] Erreur:', res.status, text);
