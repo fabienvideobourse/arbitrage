@@ -25,6 +25,8 @@ export const siteNav: SiteNavItem[] = [
   ]},
   { label: 'Formation', href: `${S}/formation-bourse-trading/`, items: [
     { label: 'Fiches de formation', href: `${S}/formation-bourse-trading/` },
+    { label: 'Produits dérivés', href: `${S}/produits-derives/` },
+    { label: 'Lexique de la bourse', href: `${S}/lexique-bourse/` },
     { label: 'Formations partenaires', href: `${S}/formations-partenaires/` },
     { label: 'La Structure', href: 'https://lastructure.videobourse.fr/' },
   ]},
