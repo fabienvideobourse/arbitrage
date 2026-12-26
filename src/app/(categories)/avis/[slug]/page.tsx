@@ -2,7 +2,7 @@ import PageContainer from '@/components/layout/page-container';
 import { supabaseAdmin as supabase } from '@/lib/supabase';
 import { Broker } from '@/lib/brokers';
 import { BrokerDetailClient } from '@/features/courtiers/components/BrokerDetailClient';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 
 export const dynamic = 'force-dynamic';
@@ -15,6 +15,9 @@ const CAT_LABELS: Record<string, string> = {
   crypto:    "plateforme crypto",
   insurance: "assurance-vie",
 };
+
+/** Courtiers masqués dont la fiche ne doit plus s'ouvrir : redirection provisoire vers le comparatif tant que is_visible est à faux. */
+const CLOSED = new Set(['mexem']);
 
 async function getBroker(slug: string): Promise<Broker | null> {
   if (supabase) {
@@ -103,7 +106,8 @@ export default async function BrokerDetailPage({
   if (supabase) {
     const { data } = await supabase.from('brokers').select('*').eq('slug', slug).single();
     if (data) broker = data as unknown as Broker;
-    const { data: all } = await supabase.from('brokers').select('*').order('score_overall', { ascending: false });
+    if (data && data.is_visible === false && CLOSED.has(slug)) redirect('/brokers');
+    const { data: all } = await supabase.from('brokers').select('*').eq('is_visible', true).order('score_overall', { ascending: false });
     if (all) allBrokers = all as unknown as Broker[];
   }
 
