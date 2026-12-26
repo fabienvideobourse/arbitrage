@@ -111,6 +111,7 @@ export async function CourtiersPage({ page, showAll = false }: { page: GroupPage
               <h2>Pour aller plus loin</h2>
               <p>
                 <a href='https://videobourse.fr/quel-est-le-meilleur-broker-courtier-banque-neobanque-exchange-arbitrage-vous-le-dira/'>Meilleur broker 2027 selon votre profil</a>,{' '}
+                <a href='https://videobourse.fr/code-promo-broker/'>codes promo et offres des courtiers</a>,{' '}
                 <a href='https://videobourse.fr/quel-courtier-pour-prorealtime/'>quel courtier pour ProRealTime</a>,{' '}
                 <Link href='/comptes-demo' prefetch={false}>comptes démo de trading</Link> et{' '}
                 <a href='https://videobourse.fr/forum-trading-bourse/viewforum.php?f=13'>avis des membres sur le forum</a>.

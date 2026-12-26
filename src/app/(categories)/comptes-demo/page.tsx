@@ -93,6 +93,7 @@ export default async function Page() {
             <p>
               <Link href='/brokers' prefetch={false}>Comparatif des brokers et courtiers</Link>,{' '}
               <a href='https://videobourse.fr/interactive-brokers-compte-demo/'>le compte démo Interactive Brokers en détail</a>,{' '}
+              <a href='https://videobourse.fr/code-promo-broker/'>codes promo et offres des courtiers</a>,{' '}
               <a href='https://videobourse.fr/debuter-en-bourse-trading/'>débuter en bourse</a> et{' '}
               <a href='https://videobourse.fr/forum-trading-bourse/viewforum.php?f=13'>questions aux membres du forum</a>.
             </p>

@@ -9,7 +9,8 @@ export function SiteFooter() {
           <p>
             VideoBourse est le média des investisseurs et traders particuliers depuis 2007 : vidéos et webinaires avec des
             professionnels des marchés, <a href='https://videobourse.fr/forum-trading-bourse/'>forum de trading et de bourse</a>,{' '}
-            <a href='https://videobourse.fr/comparatif/'>comparatif des courtiers</a> et{' '}
+            <a href='https://videobourse.fr/comparatif/brokers'>comparatif des courtiers</a>,{' '}
+            <a href='https://videobourse.fr/code-promo-broker/'>codes promo des courtiers</a> et{' '}
             <a href='https://videobourse.fr/formation-bourse-trading/'>formation gratuite au trading</a>. Actions, indices, Forex,
             cryptomonnaies, matières premières, options et futures : analyse technique et fondamentale, stratégies de trading et
             d&apos;investissement, trading automatique et intelligence artificielle, dans un esprit d&apos;échange entre les membres de

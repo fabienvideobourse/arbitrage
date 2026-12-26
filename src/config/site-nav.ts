@@ -67,6 +67,14 @@ export const siteNav: SiteNavItem[] = [
       { label: 'Avis eToro', href: `${S}/avis-etoro/` },
       { label: 'Meilleur broker 2027', href: `${S}/quel-est-le-meilleur-broker-courtier-banque-neobanque-exchange-arbitrage-vous-le-dira/` },
     ]},
+    { label: 'Codes promo et offres', href: `${S}/code-promo-broker/` },
+    { label: 'Comparer par produit', href: '/comparatif/brokers', items: [
+      { label: 'Courtiers PEA', href: '/comparatif/courtiers-pea' },
+      { label: 'Comptes-titres', href: '/comparatif/comptes-titres' },
+      { label: 'Brokers CFD et Forex', href: '/comparatif/brokers-cfd-forex' },
+      { label: 'Options et futures', href: '/comparatif/brokers-options-futures' },
+      { label: 'Plateformes crypto', href: '/comparatif/plateformes-crypto' },
+    ]},
   ]},
 ];
 
